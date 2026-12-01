@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"><title>Void Grid · Ground Bangkok</title>
+<style>
+:root{color-scheme:dark;--bg:#151719;--panel:#1d2023;--line:#3a3f44;--muted:#afb4b8;--text:#f1f0eb;--red:#ff6a64;--mono:ui-monospace,Consolas,'Courier New',monospace;--sans:Inter,'Segoe UI',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px var(--sans)}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}button{color:var(--text);background:#282c30;border:1px solid var(--line);border-radius:4px;padding:7px 12px;line-height:1.3}button:hover{border-color:#8f9599}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--red);color:#271714;border-color:var(--red);font-weight:700}.ghost{background:transparent}.top{display:flex;align-items:center;justify-content:space-between;padding:13px 26px;border-bottom:1px solid var(--line);gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:14px}.mark{height:23px;width:23px;display:block;border:2px solid var(--red);background:linear-gradient(90deg, transparent 42%,var(--red) 42%,var(--red) 53%,transparent 53%),linear-gradient(transparent 42%,var(--red) 42%,var(--red) 53%,transparent 53%)}.brand small{color:var(--muted);font-size:12px;font-weight:400;border-left:1px solid var(--line);padding-left:12px}.actions{display:flex;align-items:center;gap:8px}.autosave{color:var(--muted);font:11px var(--mono);margin-right:9px}main{max-width:1800px;margin:auto;padding:24px 26px 34px}.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:17px}h1,h2,p{margin:0}h1{font-weight:650;font-size:clamp(29px,3.5vw,46px);letter-spacing:-.055em}.meta{color:var(--muted);font:12px var(--mono);padding-bottom:5px}.layout{display:grid;grid-template-columns:minmax(440px,1fr) 338px;gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}.bar{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);gap:7px}.bar h2,.inputPanel h2{font-size:16px;letter-spacing:-.025em}.toggle,.tools{display:flex;gap:3px}.toggle button{font:11px var(--mono);padding:5px 10px}.active{background:#633531;border-color:#a3544e;color:#fff}.stage{background:#15191c;padding:12px 10px 8px;position:relative}.stage svg{width:100%;height:auto;display:block;user-select:none;touch-action:manipulation}.planview{cursor:crosshair}.plotinfo{padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font:11px var(--mono);min-height:35px;display:flex;justify-content:space-between;gap:8px}.inputPanel{padding:16px}.inputPanel h2{margin-bottom:13px}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:15px}.tool{font-size:11px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:6px}.tool svg{width:22px;height:22px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px}.fields label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px}.full{grid-column:1/-1}.fields input,.fields select,.command input{background:#141719;color:var(--text);border:1px solid var(--line);width:100%;border-radius:3px;padding:7px 9px;font:12px var(--mono);min-width:0;height:32px}.subtle{color:var(--muted);font-size:12px;line-height:1.5}.anchor{margin:10px 0;min-height:18px}.command{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.command label{font:11px var(--mono);color:var(--red)}.command input{margin:6px 0 7px;font-size:12px;height:35px}.buttonrow{display:flex;gap:6px}.buttonrow .primary{flex:1}.feedback{margin-top:9px;min-height:1.4em;font-size:12px;color:#d3d9da;overflow-wrap:anywhere}.feedback.error{color:#ff9992}.practice{margin-top:11px;border-top:1px solid var(--line);padding-top:10px}.practice summary{cursor:pointer;font-size:12px;color:var(--muted)}.practice p{margin:8px 0}.practice button{font-size:11px;padding:4px 7px;margin:3px 2px 3px 0}.listpanel{margin-top:12px}.listhead{display:flex;align-items:center;gap:8px}.count{font:11px var(--mono);color:var(--muted)}.listbuttons{display:flex;gap:5px}.listbuttons button{font-size:11px;padding:4px 8px}.tablewrap{overflow:auto;max-height:310px}table{width:100%;text-align:left;border-collapse:collapse;font-size:12px;white-space:nowrap}th,td{padding:8px 14px;border-bottom:1px solid #32373b}th{font:10px var(--mono);text-transform:uppercase;color:var(--muted);background:var(--panel);position:sticky;top:0}td:last-child{text-align:right}td button{font-size:11px;padding:4px 7px}tbody tr.selected{background:#322b2a}.empty{padding:15px;color:var(--muted);font-size:12px}.foot{margin-top:10px;font:11px var(--mono);color:var(--muted)}[hidden]{display:none!important}@media(min-width:1500px){.layout{grid-template-columns:minmax(440px,1fr) 395px}.inputPanel{padding:21px}.tool{font-size:12px}}@media(max-width:920px){main{padding:16px}.layout{grid-template-columns:minmax(330px,1fr) 290px;gap:10px}.inputPanel{padding:12px}.plotinfo{font-size:10px}.brand small{display:none}}@media(max-width:700px){.top{padding:10px 14px}.autosave{display:none}.layout{display:flex;flex-direction:column}.layout>*{width:100%}.heading{align-items:start;flex-direction:column}.meta{padding:0}.listpanel{margin-top:10px}main{padding:14px}.inputPanel{order:0}}
+.exportWrap{position:relative}#exportMenu{position:absolute;right:0;top:calc(100% + 5px);min-width:225px;padding:5px;background:#24282b;border:1px solid var(--line);border-radius:5px;box-shadow:0 12px 24px #0006;z-index:5}#exportMenu button{display:flex;justify-content:space-between;width:100%;border:0;background:transparent;text-align:left;font-size:13px;padding:9px}#exportMenu button:hover{background:#373d41}#exportMenu b{font:11px var(--mono);color:var(--red)}@media(max-width:485px){.brand{font-size:11px;gap:6px}.top{padding:9px}.actions{gap:4px}.actions button{font-size:11px;padding:6px 7px}} :root{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--line:#dce0e5;--muted:#606975;--text:#22272d;--red:#df3d45;--bar:#f8f9fb;--selected:#fbecef;--notice:#47525e;--err:#a92331;--hover:#eef0f4}
+body.redline{color-scheme:dark;--bg:#0a0b0e;--panel:#111318;--line:#3b252c;--muted:#b09da1;--text:#f0e8e8;--red:#ff3448;--bar:#141115;--selected:#342028;--notice:#cbbcc0;--err:#ff8994;--hover:#26191f}
+button,.fields input,.fields select,.command input,#exportMenu{background:var(--panel);color:var(--text);border-color:var(--line)}
+.fields input,.fields select,.command input,.stage{background:var(--bg)}
+button.primary,button.active{background:var(--red);color:white;border-color:var(--red)}.tool.active{background:var(--selected);color:var(--text);border-color:var(--red)}
+.feedback{color:var(--notice)}.feedback.error{color:var(--err)}tbody tr.selected{background:var(--selected)}th,td{border-color:var(--line)}#exportMenu button:hover{background:var(--hover)}
+#drawing.orbit{touch-action:none;cursor:grab}#drawing.orbiting{cursor:grabbing}#drawing:focus-visible{outline:1px solid var(--red);outline-offset:-2px}
+.actions{flex-wrap:wrap;justify-content:flex-end}.brand{min-width:0}.top{flex-wrap:wrap}.brand small{max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.top{align-items:start}.actions{justify-content:flex-start}.actions button{white-space:nowrap}.meta{margin-bottom:2px}}
+</style></head><body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true"></span>GROUND BANGKOK <small id="projectLabel">Construction workspace</small></div><div class="actions"><button id="returnMeta" hidden>← Workspace</button><button id="editorTheme" class="ghost">◐ Light</button><span class="autosave" id="saveState">Local project</span><button id="open" class="ghost">Open JSON</button><button id="combine" class="ghost">Combine JSON</button><button id="save">Save JSON</button><div class="exportWrap"><button id="exportBtn" aria-expanded="false" aria-controls="exportMenu">Export ▾</button><div id="exportMenu" hidden><button data-export="csv">Build schedule <b>CSV</b></button><button data-export="svg">Current drawing <b>SVG</b></button><button data-export="dxf">CAD plan <b>DXF</b></button><button data-export="obj">3D geometry <b>OBJ</b></button><button data-export="kml">Ground Bangkok site <b>KML</b></button></div></div><input id="openFile" type="file" accept=".json,application/json" hidden></div></header>
+<main><div class="heading"><h1>Void grid</h1><div class="meta">30 × 16 m &nbsp;/&nbsp; 1 m cells</div></div>
+<div class="layout"><div class="left"><section class="panel"><div class="bar"><h2 id="viewTitle">Construction plan</h2><div class="toggle" aria-label="Drawing view"><button id="resetOrbit" hidden title="Reset orbit and zoom">Reset view</button><button id="plan" class="active" aria-pressed="true">Plan</button><button id="iso" aria-pressed="false">3D</button></div></div><div class="stage"><svg tabindex="0" id="drawing" class="planview" viewBox="0 0 960 540" role="img" aria-label="Empty 30 by 16 metre construction grid"></svg></div><div class="plotinfo"><span id="plotHint">Click a cell to set X and Y.</span><span id="readout">X — &nbsp; Y —</span></div></section>
+<section class="panel listpanel"><div class="bar"><div class="listhead"><h2>Build list</h2><span class="count" id="count">0 items</span></div><div class="listbuttons"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button></div></div><div class="tablewrap"><table id="table" hidden><thead><tr><th>Name</th><th>Tool</th><th>Section</th><th>Position (m)</th><th></th></tr></thead><tbody id="rows"></tbody></table><p id="empty" class="empty">The grid is empty. Choose a tool or type a command to add the first item.</p></div></section></div>
+<section class="panel inputPanel"><h2>Build input</h2><div class="tools" id="tools">
+<button class="tool" data-tool="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z" stroke="currentColor" fill="none" stroke-width="1.4" stroke-dasharray="4 2"/></svg>Section</button>
+<button class="tool" data-tool="pole"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4"><ellipse cx="12" cy="5" rx="6" ry="2.5"/><path d="M6 5v13c0 3.4 12 3.4 12 0V5"/></g></svg>Cylinder pole</button>
+<button class="tool" data-tool="plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z M2 10v4l10 5 10-5v-4 M12 15v4" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Square plate</button></div>
+<div class="fields" id="fields"><label class="full">Name<input id="name" autocomplete="off" maxlength="60"></label><label id="parentLabel" class="full">Build in<select id="parent"></select></label><label>X (m)<input id="x" type="number" step="any" placeholder="0–30"></label><label>Y (m)<input id="y" type="number" step="any" placeholder="0–16"></label><label><span id="dim1"></span><input id="a" type="number" step="any"></label><label><span id="dim2"></span><input id="b" type="number" step="any"></label><label id="zLabel" class="full">Base Z (m)<input id="z" type="number" step="any" value="0"></label></div><p id="anchor" class="anchor subtle"></p>
+<div class="command"><label for="cmd">DIRECT COMMAND</label><input id="cmd" autocomplete="off" spellcheck="false" aria-describedby="help" placeholder="ADD POLE P01 AT 5 4 DIA 0.30 H 1.42"><div class="buttonrow"><button class="primary" id="commit">Add to grid ↵</button><button id="cancel" class="ghost" hidden>Cancel edit</button></div><div id="feedback" role="status" aria-live="polite" class="feedback"></div></div>
+<details class="practice"><summary>Practice commands</summary><p class="subtle" id="help">Load an example, adjust its values, then press Enter to build. Example positions use metres from the lower-left origin.</p><div id="examples"></div><p class="subtle">Add <code>IN "name"</code> to place a pole or plate in a section. Add <code>Z 0.10</code> to raise its base.</p></details></section></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const templates={
+ section:{label:'Section',prefix:'S',fields:['Length X (m)','Width Y (m)'],values:[6,4],anchor:'X and Y mark the lower-left corner. A grid click selects a cell corner.'},
+ pole:{label:'Cylinder pole',prefix:'P',fields:['Diameter (m)','Height (m)'],values:[0.30,1.42],anchor:'X and Y mark the pole centre. A grid click selects a cell centre.'},
+ plate:{label:'Square plate',prefix:'PL',fields:['Side (m)','Thickness (m)'],values:[1.2,0.1],anchor:'X and Y mark the plate centre. A grid click selects a cell centre.'}
+};
+const key='ground-bangkok.void-grid.1', maxFile=16*1024*1024;
+let items=[], undoStack=[], redoStack=[], tool='pole', editing=null, currentView='plan', draft=null, diskState=null;
+const numPattern=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+const numberText=n=>String(n);
+const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
+function fail(message){throw new Error(message)}
+function tell(msg,isError=false){$('feedback').textContent=msg;$('feedback').classList.toggle('error',isError)}
+function numeric(raw,title){if(!numPattern.test(String(raw))||!Number.isFinite(Number(raw)))fail('Enter a number for '+title+'.');return Number(raw)}
+function checkName(name){if(typeof name!=='string'||!name.trim()||name!==name.trim()||name.length>60||/["\\\x00-\x1f]/.test(name))fail('Use a name of 1–60 characters without quotes, backslashes or control characters.')}
+function tokenize(raw){
+ const result=[];let remaining=raw.trim();
+ while(remaining){
+  const match=/^(?:"([^"]*)"|([^\s"]+))(?=\s|$)/.exec(remaining);
+  if(!match)fail('Check the quotation marks around the name.');
+  result.push(match[1]??match[2]);remaining=remaining.slice(match[0].length).trimStart();
+ }
+ return result;
+}
+function parse(raw){
+ const words=tokenize(raw);
+ const take=()=>words.shift();
+ const expect=k=>{if((take()||'').toUpperCase()!==k)fail('Expected '+k+' in the command.')};
+ expect('ADD');
+ let type=(take()||'').toLowerCase();if(type==='cylinder'){expect('POLE');type='pole'}if(type==='square'){expect('PLATE');type='plate'}
+ if(!Object.prototype.hasOwnProperty.call(templates,type))fail('Choose ADD SECTION, ADD POLE or ADD PLATE.');
+ const name=take();checkName(name);expect('AT');
+ const x=numeric(take(),'X'),y=numeric(take(),'Y');expect({section:'SIZE',pole:'DIA',plate:'SIDE'}[type]);
+ const a=numeric(take(),'first dimension');if(type!=='section')expect(type==='pole'?'H':'T');
+ const b=numeric(take(),'second dimension');let z=0,parent='';const seen=new Set();
+ while(words.length){
+  const flag=take().toUpperCase();
+  if(type==='section'||!['IN','Z'].includes(flag)||seen.has(flag))fail('Check the optional IN and Z terms.');
+  seen.add(flag);
+  if(flag==='IN'){parent=take();checkName(parent)}else{z=numeric(take(),'base Z')}
+ }
+ return {type,name,x,y,a,b,z,parent};
+}
+const quote=s=>/\s/.test(s)?'"'+s+'"':s;
+function format(o){
+ let c='ADD '+o.type.toUpperCase()+' '+quote(o.name)+' AT '+numberText(o.x)+' '+numberText(o.y)+' ';
+ const [a,b]=[o.a,o.b].map(numberText);
+ c+=o.type==='section'?'SIZE '+a+' '+b:o.type==='pole'?'DIA '+a+' H '+b:'SIDE '+a+' T '+b;
+ if(o.z)c+=' Z '+numberText(o.z);if(o.parent)c+=' IN '+quote(o.parent);return c;
+}
+function limits(o){
+ if(o.type==='section')return [o.x,o.y,o.x+o.a,o.y+o.b];
+ return [o.x-o.a/2,o.y-o.a/2,o.x+o.a/2,o.y+o.a/2];
+}
+function inside(inner,outer){const e=1e-9;return inner[0]>=outer[0]-e&&inner[1]>=outer[1]-e&&inner[2]<=outer[2]+e&&inner[3]<=outer[3]+e}
+function validate(objects){
+ const names=new Map();
+ for(const o of objects){
+  if(!o||!Object.prototype.hasOwnProperty.call(templates,o.type))fail('Unknown construction tool.');
+  checkName(o.name);
+  if(names.has(o.name.toLowerCase()))fail('The name “'+o.name+'” is already in use.');
+  names.set(o.name.toLowerCase(),o);
+  if(![o.x,o.y,o.z,o.a,o.b].every(Number.isFinite)||!(o.a>0&&o.b>0))fail('Use finite positions and positive dimensions for '+o.name+'.');
+  if(!Number.isFinite(o.z+o.b))fail('The top height of '+o.name+' exceeds the numeric range.');
+  if(typeof o.parent!=='string'||(o.type==='section'&&(o.parent||o.z!==0)))fail('A section must sit on the base grid.');
+  if(!inside(limits(o),[0,0,30,16]))fail(o.name+' extends outside the 30 × 16 m base.');
+ }
+ for(const o of objects){
+  if(!o.parent)continue;
+  const p=names.get(o.parent.toLowerCase());
+  if(!p||p.type!=='section')fail('Section “'+o.parent+'” does not exist.');
+  if(!inside(limits(o),limits(p)))fail(o.name+' must fit fully inside '+p.name+'.');
+ }
+}
+function proposed(o){
+ let next=items.slice();
+ if(editing===null)next.push(o);
+ else{
+  const pos=next.findIndex(p=>p.name===editing);if(pos<0)fail('That item is no longer in the project.');
+  next[pos]=o;
+  if(o.type==='section'&&o.name!==editing)next=next.map(p=>p.parent&&same(p.parent,editing)?{...p,parent:o.name}:p);
+ }
+ validate(next);return next;
+}
+function fileData(list){return {format:'ground-bangkok-void-grid',version:1,units:'m',base:{columns:30,rows:16,cellSize:1},items:list}}
+function readData(raw){
+ const data=JSON.parse(raw);
+ if(!data||data.format!=='ground-bangkok-void-grid'||data.version!==1||data.units!=='m'||data.base?.columns!==30||data.base?.rows!==16||data.base?.cellSize!==1||!Array.isArray(data.items))fail('Choose a 30 × 16 Void Grid project JSON.');
+ const objects=data.items.map(o=>{if(!o||typeof o!=='object')fail('Invalid project item.');return Object.fromEntries(['type','name','x','y','a','b','z','parent'].map(k=>[k,o[k]]))});
+ validate(objects);return objects;
+}
+let storageAvailable=true;
+function load(){
+ try{diskState=localStorage.getItem(key)}catch{storageAvailable=false;$('saveState').textContent='Use Save JSON';return}
+ if(diskState!==null){try{items=readData(diskState);$('saveState').textContent='Restored locally'}catch{storageAvailable=false;$('saveState').textContent='Use Save JSON';tell('The local project could not be restored. Open a saved JSON copy.',true)}}
+}
+function store(next){
+ if(embedded){if(!host)fail('The META module is loading.');host.onChange(fileData(next));return}
+ if(!storageAvailable)return;
+ const raw=JSON.stringify(fileData(next));
+ let actual;
+ try{actual=localStorage.getItem(key)}catch{storageAvailable=false;$('saveState').textContent='Use Save JSON';return}
+ if(actual!==diskState)fail('Another window saved a newer project. Save JSON to keep this copy, then reload.');
+ try{localStorage.setItem(key,raw);diskState=raw;$('saveState').textContent='Saved locally'}catch{storageAvailable=false;$('saveState').textContent='Use Save JSON'}
+}
+function change(next){
+ validate(next);store(next);undoStack.push(items);if(undoStack.length>100)undoStack.shift();redoStack=[];items=next;
+}
+function undoOrRedo(redo){
+ const from=redo?redoStack:undoStack,to=redo?undoStack:redoStack;
+ if(!from.length)return;
+ try{store(from[from.length-1]);to.push(items);items=from.pop();reset(tool);tell(redo?'Change restored.':'Change undone.')}catch(e){tell(e.message,true)}
+}
+function nextName(type){let i=1;while(items.some(o=>same(o.name,templates[type].prefix+String(i).padStart(2,'0'))))i++;return templates[type].prefix+String(i).padStart(2,'0')}
+function parentOptions(selected=''){
+ const sel=$('parent');sel.textContent='';sel.add(new Option('Base grid',''));
+ items.filter(o=>o.type==='section').forEach(o=>sel.add(new Option(o.name,o.name)));
+ const p=items.find(o=>o.type==='section'&&same(o.name,selected));
+ if(selected&&!p)sel.add(new Option(selected,selected));sel.value=p?p.name:selected;
+}
+function configure(type){
+ tool=type;const t=templates[type];
+ for(const b of document.querySelectorAll('[data-tool]')){b.classList.toggle('active',b.dataset.tool===type);b.setAttribute('aria-pressed',String(b.dataset.tool===type))}
+ $('dim1').textContent=t.fields[0];$('dim2').textContent=t.fields[1];$('anchor').textContent=t.anchor;
+ $('parentLabel').hidden=type==='section';$('zLabel').hidden=type==='section';
+ $('commit').textContent=editing===null?'Add to grid ↵':'Update item ↵';$('cancel').hidden=editing===null;
+}
+function fieldsFrom(o){configure(o.type);for(const k of ['name','x','y','a','b','z'])$(k).value=o[k];parentOptions(o.parent)}
+function reset(type,selected=''){
+ editing=null;const t=templates[type];
+ fieldsFrom({type,name:nextName(type),x:'',y:'',a:t.values[0],b:t.values[1],z:0,parent:type==='section'?'':selected});
+ $('cmd').value='';draft=null;tell('');render();
+}
+function formObject(){
+ const name=$('name').value.trim();
+ checkName(name);
+ return {type:tool,name,x:numeric($('x').value,'X'),y:numeric($('y').value,'Y'),a:numeric($('a').value,templates[tool].fields[0]),b:numeric($('b').value,templates[tool].fields[1]),z:tool==='section'?0:numeric($('z').value,'base Z'),parent:tool==='section'?'':$('parent').value};
+}
+function updateFromForm(){
+ draft=null;$('cmd').value='';
+ try{const o=formObject();$('cmd').value=format(o);proposed(o);draft=o;tell('Preview ready. Press Enter or use the build button.')}
+ catch(e){tell(e.message,!!($('x').value&&$('y').value))}
+ draw();
+}
+function updateFromCommand(){
+ draft=null;
+ try{const o=parse($('cmd').value);if(editing!==null&&items.find(v=>v.name===editing)?.type!==o.type)fail('Cancel the edit before switching tools.');fieldsFrom(o);proposed(o);draft=o;tell('Preview ready. Press Enter or use the build button.')}
+ catch(e){tell(e.message,!!$('cmd').value)}
+ draw();
+}
+function commit(){
+ try{
+  const o=$('cmd').value.trim()?parse($('cmd').value):formObject();
+  if(editing!==null&&items.find(v=>v.name===editing)?.type!==o.type)fail('Cancel the edit before switching tools.');
+  const wasEdit=editing!==null;change(proposed(o));reset(o.type,o.parent);tell((wasEdit?'Updated ':'Added ')+o.name+'.');$('cmd').focus();
+ }catch(e){tell(e.message,true)}
+}
+function edit(o){editing=o.name;fieldsFrom(o);$('cmd').value=format(o);draft=o;tell('Editing '+o.name+'.');render();$('name').focus()}
+function remove(o){
+ try{
+ const next=items.filter(v=>v!==o&&!(o.type==='section'&&same(v.parent,o.name)));
+ const removed=items.length-next.length;
+ change(next);reset(tool);tell('Removed '+o.name+(removed>1?' and '+(removed-1)+' contained items':'')+'. Undo is available.');
+ }catch(e){tell(e.message,true)}
+}
+function list(){
+ const rows=$('rows');rows.textContent='';
+ for(const o of items){
+ const tr=document.createElement('tr');if(o.name===editing)tr.className='selected';
+ for(const s of [o.name,templates[o.type].label,o.parent||'Base grid',[o.x,o.y,o.z].map(numberText).join(', ')]){
+ const td=document.createElement('td');td.textContent=s;tr.append(td)}
+ const actions=document.createElement('td');
+ for(const [label,fn] of [['Edit',()=>edit(o)],['Remove',()=>remove(o)]]){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',label+' '+o.name);b.onclick=fn;actions.append(b)}
+ tr.append(actions);rows.append(tr);
+ }
+ $('empty').hidden=!!items.length;$('table').hidden=!items.length;$('count').textContent=items.length+' item'+(items.length===1?'':'s');$('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;
+}
+const NS='http://www.w3.org/2000/svg';
+function elem(tag,attrs,parent,content){
+ const el=document.createElementNS(NS,tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+ if(content!==undefined)el.textContent=content;
+ parent.appendChild(el);return el;
+}
+const planAt=(x,y)=>[52+29*x,494-29*y];
+function line(parent,a,b,stroke,width=1,extra={}){return elem('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke,'stroke-width':width,...extra},parent)}
+function note(parent,pos,text,fill,size=10,align='start',extra={}){return elem('text',{x:pos[0],y:pos[1],fill,'font-family':'Consolas, monospace','font-size':size,'text-anchor':align,...extra},parent,text)}
+function poly(parent,points,attrs){return elem('polygon',{points:points.map(p=>p.join(',')).join(' '),...attrs},parent)}
+function outline(o){
+ const [x,y,u,v]=limits(o);return [[x,y],[u,y],[u,v],[x,v]];
+}
+function faces(o){
+ if(o.type==='section')return [];
+ const ring=o.type==='plate'?outline(o):Array.from({length:48},(_,i)=>{const a=i*Math.PI/24;return [o.x+o.a/2*Math.cos(a),o.y+o.a/2*Math.sin(a)]});
+ const lower=ring.map(p=>[...p,o.z]),upper=ring.map(p=>[...p,o.z+o.b]);
+ return {vertices:[...lower,...upper],rings:lower.length};
+}
+function drawPlan(root,visible,preview){
+ const c=palette();
+ const base=planAt(0,16);
+ elem('rect',{x:base[0],y:base[1],width:870,height:464,fill:c.plane,stroke:c.border},root);
+ for(let x=0;x<=30;x++){line(root,planAt(x,0),planAt(x,16),x%5?c.grid:c.major,x%5?.65:1);if(x%5===0)note(root,[planAt(x,0)[0],516],String(x),c.text,11,'middle')}
+ for(let y=0;y<=16;y++){line(root,planAt(0,y),planAt(30,y),y%4?c.grid:c.major,y%4?.65:1);if(y%4===0)note(root,[37,planAt(0,y)[1]+4],String(y),c.text,11,'end')}
+ note(root,[936,497],'X',c.accent,12);note(root,[48,20],'Y',c.accent,12);
+ const all=[...visible.filter(o=>o.type==='section'),...visible.filter(o=>o.type!=='section')];
+ if(preview)all.push(preview);
+ for(const o of all){
+ const pre=o===preview;const stroke=pre?c.preview:o.type==='section'?c.zone:o.type==='plate'?c.plate:c.pole;
+ const styles={stroke,'stroke-width':pre?2.3:1.5,fill:o.type==='section'?c.sectionFill:o.type==='plate'?c.plateFill:c.poleFill,'fill-opacity':o.type==='section'?.12:.65,...(pre||o.type==='section'?{'stroke-dasharray':pre?'5 3':'8 3'}:{})};
+ if(o.type==='pole'){const [cx,cy]=planAt(o.x,o.y);elem('circle',{cx,cy,r:o.a*14.5,...styles},root)}
+ else poly(root,outline(o).map(p=>planAt(...p)),styles);
+ const anchor=o.type==='section'?planAt(o.x,o.y+o.b):planAt(o.x,o.y);
+ const right=anchor[0]>845;const dx=o.type==='section'?5:(right?-7:7);
+ const dy=o.type==='section'?15:(anchor[1]<53?15:-7);
+ note(root,[anchor[0]+dx,anchor[1]+dy],o.name,stroke,11,right&&o.type!=='section'?'end':'start',{'paint-order':'stroke','stroke':c.plane,'stroke-width':3,'stroke-linejoin':'round'});
+ }
+}
+function drawIso(root,visible,preview){
+ const all=preview?[...visible,preview]:visible;
+ const c=palette(),rad=Math.PI/180;
+ const yaw=camera.yaw*rad,pitch=camera.pitch*rad,sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ const raw=(x,y,z)=>[cy*x-sy*y,-(sy*x+cy*y)*sp-z*cp];
+ const depthOf=(x,y,z)=>-(sy*x+cy*y)*cp+z*sp;
+ const corners=[[0,0],[30,0],[30,16],[0,16]], meshes=[];
+ let z0=0,z1=0;
+ for(const o of all){if(o.type==='section')continue;meshes.push([o,faces(o)]);z0=Math.min(z0,o.z);z1=Math.max(z1,o.z+o.b)}
+ const target=raw(15,8,(z0+z1)/2);
+ const xr=15*Math.abs(cy)+8*Math.abs(sy),yr=(15*Math.abs(sy)+8*Math.abs(cy))*Math.abs(sp)+(z1-z0)/2*cp;
+ const scale=Math.min(410/Math.max(xr,1),214/Math.max(yr,1))*camera.zoom;
+ const at=(x,y,z=0)=>{const [u,v]=raw(x,y,z);return [480+scale*(u-target[0]),270+scale*(v-target[1])]};
+ poly(root,corners.map(p=>at(...p)),{fill:c.plane,stroke:c.border});
+ for(let x=0;x<=30;x++)line(root,at(x,0),at(x,16),x%5?c.grid:c.major,x%5?.7:1);
+ for(let y=0;y<=16;y++)line(root,at(0,y),at(30,y),y%4?c.grid:c.major,y%4?.7:1);
+ for(const o of all.filter(p=>p.type==='section')){poly(root,outline(o).map(p=>at(...p)),{fill:c.sectionFill,'fill-opacity':.2,stroke:o===preview?c.preview:c.zone,'stroke-dasharray':'7 3'});const [x,y]=at(o.x,o.y);note(root,[x+3,y-5],o.name,c.zone,10)}
+ const surfaces=[];
+ for(const [o,m] of meshes){
+ const n=m.rings,verts=m.vertices;
+ const solid=o.type==='plate'?[c.plateTop,c.plateSide]:[c.poleTop,c.poleSide];
+ const colors=o===preview?[c.previewTop,c.previewSide]:solid;
+ const face=(v,top)=>{const depth=v.reduce((a,k)=>a+depthOf(...k)/v.length,0);surfaces.push({p:v.map(q=>at(...q)),depth,fill:colors[top?0:1],edge:top||o.type==='plate'})};
+ face(verts.slice(0,n),false);
+ for(let i=0;i<n;i++){const j=(i+1)%n;face([verts[i],verts[j],verts[j+n],verts[i+n]],false)}
+ face(verts.slice(n),true);
+ }
+ for(const f of surfaces.sort((a,b)=>a.depth-b.depth))poly(root,f.p,{fill:f.fill,stroke:f.edge?c.faceEdge:f.fill,'stroke-width':f.edge?0.75:0.6});
+ for(const [x,y,t] of [[0,0,'0'],[30,0,'X 30 m'],[0,16,'Y 16 m']]){const p=at(x,y);note(root,[p[0],p[1]+17],t,c.text,11,'middle')}
+}
+function paint(root,view,objects,preview){
+ root.textContent='';
+ elem('rect',{x:0,y:0,width:960,height:540,fill:palette().bg},root);
+ if(view==='plan')drawPlan(root,objects,preview);else drawIso(root,objects,preview);
+}
+function draw(){
+ if(currentView==='iso')$('readout').textContent=Math.round(camera.yaw)+'° / '+Math.round(camera.pitch)+'° · '+Math.round(camera.zoom*100)+'%';
+ const visible=editing!==null&&draft?items.filter(o=>o.name!==editing):items;
+ paint($('drawing'),currentView,visible,draft);
+ $('drawing').setAttribute('aria-label',(currentView==='plan'?'Plan':'3D view')+' of 30 by 16 metre base with '+items.length+' committed items.');
+}
+function render(){list();draw()}
+function view(v){
+ currentView=v;$('drawing').classList.toggle('orbit',v==='iso');$('resetOrbit').hidden=v!=='iso';
+ if(host&&host.onView)host.onView(v);for(const id of ['plan','iso']){$(id).setAttribute('aria-pressed',String(id===v));$(id).classList.toggle('active',id===v)}
+ $('drawing').classList.toggle('planview',v==='plan');$('viewTitle').textContent=v==='plan'?'Construction plan':'Construction axonometric';$('plotHint').textContent=v==='plan'?'Click a cell to set X and Y.':'Drag to orbit · scroll or pinch to zoom · arrow keys to rotate';$('readout').textContent=v==='plan'?'X —   Y —':'X / Y / Z';draw();
+}
+function position(event){
+ const svg=$('drawing'),pt=svg.createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;
+ const local=pt.matrixTransform(svg.getScreenCTM().inverse());const x=(local.x-52)/29,y=(494-local.y)/29;
+ if(x<0||x>30||y<0||y>16)return null;
+ const d=tool==='section'?0:.5;return [Math.min(29,Math.floor(x))+d,Math.min(15,Math.floor(y))+d];
+}
+function download(name,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+}
+function csv(){
+ const head=['Name','Tool','Section','X_m','Y_m','Base_Z_m','Length_X_m','Width_Y_m','Diameter_m','Height_m','Side_m','Thickness_m'];
+ const safe=s=>{let v=String(s);if(typeof s==='string'&&/^[=+@\-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const rows=items.map(o=>[o.name,templates[o.type].label,o.parent,o.x,o.y,o.z,...(o.type==='section'?[o.a,o.b,'','','','']:o.type==='pole'?['','',o.a,o.b,'','']:['','','','',o.a,o.b])]);
+ return '\uFEFF'+[head,...rows].map(row=>row.map(safe).join(',')).join('\r\n')+'\r\n';
+}
+function svgExport(){
+ const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 960 540');svg.setAttribute('width','960');svg.setAttribute('height','540');
+ paint(svg,currentView,items,null);
+ const title=document.createElementNS(NS,'title');title.textContent='Ground Bangkok | '+(currentView==='plan'?'Void grid plan':'Void grid axonometric');svg.prepend(title);
+ return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(svg);
+}
+const dxfTemplate=["  0\r\nSECTION\r\n  2\r\nHEADER\r\n  9\r\n$ACADVER\r\n  1\r\nAC1015\r\n  9\r\n$ACADMAINTVER\r\n 70\r\n6\r\n  9\r\n$DWGCODEPAGE\r\n  3\r\nANSI_1252\r\n  9\r\n$INSBASE\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$EXTMIN\r\n 10\r\n1e+20\r\n 20\r\n1e+20\r\n 30\r\n1e+20\r\n  9\r\n$EXTMAX\r\n 10\r\n-1e+20\r\n 20\r\n-1e+20\r\n 30\r\n-1e+20\r\n  9\r\n$LIMMIN\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n  9\r\n$LIMMAX\r\n 10\r\n420.0\r\n 20\r\n297.0\r\n  9\r\n$ORTHOMODE\r\n 70\r\n0\r\n  9\r\n$REGENMODE\r\n 70\r\n1\r\n  9\r\n$FILLMODE\r\n 70\r\n1\r\n  9\r\n$QTEXTMODE\r\n 70\r\n0\r\n  9\r\n$MIRRTEXT\r\n 70\r\n1\r\n  9\r\n$LTSCALE\r\n 40\r\n1.0\r\n  9\r\n$ATTMODE\r\n 70\r\n1\r\n  9\r\n$TEXTSIZE\r\n 40\r\n2.5\r\n  9\r\n$TRACEWID\r\n 40\r\n1.0\r\n  9\r\n$TEXTSTYLE\r\n  7\r\nStandard\r\n  9\r\n$CLAYER\r\n  8\r\n0\r\n  9\r\n$CELTYPE\r\n  6\r\nByLayer\r\n  9\r\n$CECOLOR\r\n 62\r\n256\r\n  9\r\n$CELTSCALE\r\n 40\r\n1.0\r\n  9\r\n$DISPSILH\r\n 70\r\n0\r\n  9\r\n$DIMSCALE\r\n 40\r\n1.0\r\n  9\r\n$DIMASZ\r\n 40\r\n2.5\r\n  9\r\n$DIMEXO\r\n 40\r\n0.625\r\n  9\r\n$DIMDLI\r\n 40\r\n3.75\r\n  9\r\n$DIMRND\r\n 40\r\n0.0\r\n  9\r\n$DIMDLE\r\n 40\r\n0.0\r\n  9\r\n$DIMEXE\r\n 40\r\n1.25\r\n  9\r\n$DIMTP\r\n 40\r\n0.0\r\n  9\r\n$DIMTM\r\n 40\r\n0.0\r\n  9\r\n$DIMTXT\r\n 40\r\n2.5\r\n  9\r\n$DIMCEN\r\n 40\r\n2.5\r\n  9\r\n$DIMTSZ\r\n 40\r\n0.0\r\n  9\r\n$DIMTOL\r\n 70\r\n0\r\n  9\r\n$DIMLIM\r\n 70\r\n0\r\n  9\r\n$DIMTIH\r\n 70\r\n0\r\n  9\r\n$DIMTOH\r\n 70\r\n0\r\n  9\r\n$DIMSE1\r\n 70\r\n0\r\n  9\r\n$DIMSE2\r\n 70\r\n0\r\n  9\r\n$DIMTAD\r\n 70\r\n1\r\n  9\r\n$DIMZIN\r\n 70\r\n8\r\n  9\r\n$DIMBLK\r\n  1\r\n\r\n  9\r\n$DIMASO\r\n 70\r\n1\r\n  9\r\n$DIMSHO\r\n 70\r\n1\r\n  9\r\n$DIMPOST\r\n  1\r\n\r\n  9\r\n$DIMAPOST\r\n  1\r\n\r\n  9\r\n$DIMALT\r\n 70\r\n0\r\n  9\r\n$DIMALTD\r\n 70\r\n3\r\n  9\r\n$DIMALTF\r\n 40\r\n0.03937007874\r\n  9\r\n$DIMLFAC\r\n 40\r\n1.0\r\n  9\r\n$DIMTOFL\r\n 70\r\n1\r\n  9\r\n$DIMTVP\r\n 40\r\n0.0\r\n  9\r\n$DIMTIX\r\n 70\r\n0\r\n  9\r\n$DIMSOXD\r\n 70\r\n0\r\n  9\r\n$DIMSAH\r\n 70\r\n0\r\n  9\r\n$DIMBLK1\r\n  1\r\n\r\n  9\r\n$DIMBLK2\r\n  1\r\n\r\n  9\r\n$DIMSTYLE\r\n  2\r\nISO-25\r\n  9\r\n$DIMCLRD\r\n 70\r\n0\r\n  9\r\n$DIMCLRE\r\n 70\r\n0\r\n  9\r\n$DIMCLRT\r\n 70\r\n0\r\n  9\r\n$DIMTFAC\r\n 40\r\n1.0\r\n  9\r\n$DIMGAP\r\n 40\r\n0.625\r\n  9\r\n$DIMJUST\r\n 70\r\n0\r\n  9\r\n$DIMSD1\r\n 70\r\n0\r\n  9\r\n$DIMSD2\r\n 70\r\n0\r\n  9\r\n$DIMTOLJ\r\n 70\r\n0\r\n  9\r\n$DIMTZIN\r\n 70\r\n8\r\n  9\r\n$DIMALTZ\r\n 70\r\n0\r\n  9\r\n$DIMALTTZ\r\n 70\r\n0\r\n  9\r\n$DIMUPT\r\n 70\r\n0\r\n  9\r\n$DIMDEC\r\n 70\r\n2\r\n  9\r\n$DIMTDEC\r\n 70\r\n2\r\n  9\r\n$DIMALTU\r\n 70\r\n2\r\n  9\r\n$DIMALTTD\r\n 70\r\n3\r\n  9\r\n$DIMTXSTY\r\n  7\r\nStandard\r\n  9\r\n$DIMAUNIT\r\n 70\r\n0\r\n  9\r\n$DIMADEC\r\n 70\r\n0\r\n  9\r\n$DIMALTRND\r\n 40\r\n0.0\r\n  9\r\n$DIMAZIN\r\n 70\r\n0\r\n  9\r\n$DIMDSEP\r\n 70\r\n44\r\n  9\r\n$DIMATFIT\r\n 70\r\n3\r\n  9\r\n$DIMFRAC\r\n 70\r\n0\r\n  9\r\n$DIMLDRBLK\r\n  1\r\n\r\n  9\r\n$DIMLUNIT\r\n 70\r\n2\r\n  9\r\n$DIMLWD\r\n 70\r\n-2\r\n  9\r\n$DIMLWE\r\n 70\r\n-2\r\n  9\r\n$DIMTMOVE\r\n 70\r\n0\r\n  9\r\n$LUNITS\r\n 70\r\n2\r\n  9\r\n$LUPREC\r\n 70\r\n4\r\n  9\r\n$SKETCHINC\r\n 40\r\n1.0\r\n  9\r\n$FILLETRAD\r\n 40\r\n10.0\r\n  9\r\n$AUNITS\r\n 70\r\n0\r\n  9\r\n$AUPREC\r\n 70\r\n2\r\n  9\r\n$MENU\r\n  1\r\n.\r\n  9\r\n$ELEVATION\r\n 40\r\n0.0\r\n  9\r\n$PELEVATION\r\n 40\r\n0.0\r\n  9\r\n$THICKNESS\r\n 40\r\n0.0\r\n  9\r\n$LIMCHECK\r\n 70\r\n0\r\n  9\r\n$CHAMFERA\r\n 40\r\n0.0\r\n  9\r\n$CHAMFERB\r\n 40\r\n0.0\r\n  9\r\n$CHAMFERC\r\n 40\r\n0.0\r\n  9\r\n$CHAMFERD\r\n 40\r\n0.0\r\n  9\r\n$SKPOLY\r\n 70\r\n0\r\n  9\r\n$TDCREATE\r\n 40\r\n2461376.4590972224\r\n  9\r\n$TDUCREATE\r\n 40\r\n2458532.153996898\r\n  9\r\n$TDUPDATE\r\n 40\r\n2461376.4590972224\r\n  9\r\n$TDUUPDATE\r\n 40\r\n2458532.1544311\r\n  9\r\n$TDINDWG\r\n 40\r\n0.0\r\n  9\r\n$TDUSRTIMER\r\n 40\r\n0.0\r\n  9\r\n$USRTIMER\r\n 70\r\n1\r\n  9\r\n$ANGBASE\r\n 50\r\n0.0\r\n  9\r\n$ANGDIR\r\n 70\r\n0\r\n  9\r\n$PDMODE\r\n 70\r\n0\r\n  9\r\n$PDSIZE\r\n 40\r\n0.0\r\n  9\r\n$PLINEWID\r\n 40\r\n0.0\r\n  9\r\n$SPLFRAME\r\n 70\r\n0\r\n  9\r\n$SPLINETYPE\r\n 70\r\n6\r\n  9\r\n$SPLINESEGS\r\n 70\r\n8\r\n  9\r\n$HANDSEED\r\n  5\r\nHANDSEED_VARIABLE\r\n  9\r\n$SURFTAB1\r\n 70\r\n6\r\n  9\r\n$SURFTAB2\r\n 70\r\n6\r\n  9\r\n$SURFTYPE\r\n 70\r\n6\r\n  9\r\n$SURFU\r\n 70\r\n6\r\n  9\r\n$SURFV\r\n 70\r\n6\r\n  9\r\n$UCSBASE\r\n  2\r\n\r\n  9\r\n$UCSNAME\r\n  2\r\n\r\n  9\r\n$UCSORG\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$UCSXDIR\r\n 10\r\n1.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$UCSYDIR\r\n 10\r\n0.0\r\n 20\r\n1.0\r\n 30\r\n0.0\r\n  9\r\n$UCSORTHOREF\r\n  2\r\n\r\n  9\r\n$UCSORTHOVIEW\r\n 70\r\n0\r\n  9\r\n$UCSORGTOP\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$UCSORGBOTTOM\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$UCSORGLEFT\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$UCSORGRIGHT\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$UCSORGFRONT\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$UCSORGBACK\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSBASE\r\n  2\r\n\r\n  9\r\n$PUCSNAME\r\n  2\r\n\r\n  9\r\n$PUCSORG\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSXDIR\r\n 10\r\n1.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSYDIR\r\n 10\r\n0.0\r\n 20\r\n1.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSORTHOREF\r\n  2\r\n\r\n  9\r\n$PUCSORTHOVIEW\r\n 70\r\n0\r\n  9\r\n$PUCSORGTOP\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSORGBOTTOM\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSORGLEFT\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSORGRIGHT\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSORGFRONT\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PUCSORGBACK\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$USERI1\r\n 70\r\n0\r\n  9\r\n$USERI2\r\n 70\r\n0\r\n  9\r\n$USERI3\r\n 70\r\n0\r\n  9\r\n$USERI4\r\n 70\r\n0\r\n  9\r\n$USERI5\r\n 70\r\n0\r\n  9\r\n$USERR1\r\n 40\r\n0.0\r\n  9\r\n$USERR2\r\n 40\r\n0.0\r\n  9\r\n$USERR3\r\n 40\r\n0.0\r\n  9\r\n$USERR4\r\n 40\r\n0.0\r\n  9\r\n$USERR5\r\n 40\r\n0.0\r\n  9\r\n$WORLDVIEW\r\n 70\r\n1\r\n  9\r\n$SHADEDGE\r\n 70\r\n3\r\n  9\r\n$SHADEDIF\r\n 70\r\n70\r\n  9\r\n$TILEMODE\r\n 70\r\n1\r\n  9\r\n$MAXACTVP\r\n 70\r\n64\r\n  9\r\n$PINSBASE\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  9\r\n$PLIMCHECK\r\n 70\r\n0\r\n  9\r\n$PEXTMIN\r\n 10\r\n1e+20\r\n 20\r\n1e+20\r\n 30\r\n1e+20\r\n  9\r\n$PEXTMAX\r\n 10\r\n-1e+20\r\n 20\r\n-1e+20\r\n 30\r\n-1e+20\r\n  9\r\n$PLIMMIN\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n  9\r\n$PLIMMAX\r\n 10\r\n420.0\r\n 20\r\n297.0\r\n  9\r\n$UNITMODE\r\n 70\r\n0\r\n  9\r\n$VISRETAIN\r\n 70\r\n1\r\n  9\r\n$PLINEGEN\r\n 70\r\n0\r\n  9\r\n$PSLTSCALE\r\n 70\r\n1\r\n  9\r\n$TREEDEPTH\r\n 70\r\n3020\r\n  9\r\n$CMLSTYLE\r\n  2\r\nStandard\r\n  9\r\n$CMLJUST\r\n 70\r\n0\r\n  9\r\n$CMLSCALE\r\n 40\r\n20.0\r\n  9\r\n$PROXYGRAPHICS\r\n 70\r\n1\r\n  9\r\n$MEASUREMENT\r\n 70\r\n1\r\n  9\r\n$CELWEIGHT\r\n370\r\n-1\r\n  9\r\n$ENDCAPS\r\n280\r\n0\r\n  9\r\n$JOINSTYLE\r\n280\r\n0\r\n  9\r\n$LWDISPLAY\r\n290\r\n0\r\n  9\r\n$INSUNITS\r\n 70\r\n6\r\n  9\r\n$HYPERLINKBASE\r\n  1\r\n\r\n  9\r\n$STYLESHEET\r\n  1\r\n\r\n  9\r\n$XEDIT\r\n290\r\n1\r\n  9\r\n$CEPSNTYPE\r\n380\r\n0\r\n  9\r\n$PSTYLEMODE\r\n290\r\n1\r\n  9\r\n$FINGERPRINTGUID\r\n  2\r\n{FF5963FF-6E38-470C-BBC8-853E9D5BC465}\r\n  9\r\n$VERSIONGUID\r\n  2\r\n{BAB679F8-DBFD-4EEB-BE9B-4DFE580F2495}\r\n  9\r\n$EXTNAMES\r\n290\r\n1\r\n  9\r\n$PSVPSCALE\r\n 40\r\n0.0\r\n  9\r\n$OLESTARTUP\r\n290\r\n0\r\n  0\r\nENDSEC\r\n  0\r\nSECTION\r\n  2\r\nCLASSES\r\n  0\r\nCLASS\r\n  1\r\nACDBDICTIONARYWDFLT\r\n  2\r\nAcDbDictionaryWithDefault\r\n  3\r\nObjectDBX Classes\r\n 90\r\n0\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nSUN\r\n  2\r\nAcDbSun\r\n  3\r\nSCENEOE\r\n 90\r\n1153\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nVISUALSTYLE\r\n  2\r\nAcDbVisualStyle\r\n  3\r\nObjectDBX Classes\r\n 90\r\n4095\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nMATERIAL\r\n  2\r\nAcDbMaterial\r\n  3\r\nObjectDBX Classes\r\n 90\r\n1153\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nSCALE\r\n  2\r\nAcDbScale\r\n  3\r\nObjectDBX Classes\r\n 90\r\n1153\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nTABLESTYLE\r\n  2\r\nAcDbTableStyle\r\n  3\r\nObjectDBX Classes\r\n 90\r\n4095\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nMLEADERSTYLE\r\n  2\r\nAcDbMLeaderStyle\r\n  3\r\nACDB_MLEADERSTYLE_CLASS\r\n 90\r\n4095\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nDICTIONARYVAR\r\n  2\r\nAcDbDictionaryVar\r\n  3\r\nObjectDBX Classes\r\n 90\r\n0\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nCELLSTYLEMAP\r\n  2\r\nAcDbCellStyleMap\r\n  3\r\nObjectDBX Classes\r\n 90\r\n1152\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nMENTALRAYRENDERSETTINGS\r\n  2\r\nAcDbMentalRayRenderSettings\r\n  3\r\nSCENEOE\r\n 90\r\n1024\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nACDBDETAILVIEWSTYLE\r\n  2\r\nAcDbDetailViewStyle\r\n  3\r\nObjectDBX Classes\r\n 90\r\n1025\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nACDBSECTIONVIEWSTYLE\r\n  2\r\nAcDbSectionViewStyle\r\n  3\r\nObjectDBX Classes\r\n 90\r\n1025\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nRASTERVARIABLES\r\n  2\r\nAcDbRasterVariables\r\n  3\r\nISM\r\n 90\r\n0\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nACDBPLACEHOLDER\r\n  2\r\nAcDbPlaceHolder\r\n  3\r\nObjectDBX Classes\r\n 90\r\n0\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nCLASS\r\n  1\r\nLAYOUT\r\n  2\r\nAcDbLayout\r\n  3\r\nObjectDBX Classes\r\n 90\r\n0\r\n280\r\n0\r\n281\r\n0\r\n  0\r\nENDSEC\r\n  0\r\nSECTION\r\n  2\r\nTABLES\r\n  0\r\nTABLE\r\n  2\r\nVPORT\r\n  5\r\n8\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n1\r\n  0\r\nVPORT\r\n  5\r\n23\r\n330\r\n8\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbViewportTableRecord\r\n  2\r\n*Active\r\n 70\r\n0\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 11\r\n1.0\r\n 21\r\n1.0\r\n 12\r\n0.0\r\n 22\r\n0.0\r\n 13\r\n0.0\r\n 23\r\n0.0\r\n 14\r\n0.5\r\n 24\r\n0.5\r\n 15\r\n0.5\r\n 25\r\n0.5\r\n 16\r\n0.0\r\n 26\r\n0.0\r\n 36\r\n1.0\r\n 17\r\n0.0\r\n 27\r\n0.0\r\n 37\r\n0.0\r\n 40\r\n1000.0\r\n 41\r\n1.34\r\n 42\r\n50.0\r\n 43\r\n0.0\r\n 44\r\n0.0\r\n 50\r\n0.0\r\n 51\r\n0.0\r\n 71\r\n0\r\n 72\r\n1000\r\n 73\r\n1\r\n 74\r\n3\r\n 75\r\n0\r\n 76\r\n0\r\n 77\r\n0\r\n 78\r\n0\r\n281\r\n0\r\n 65\r\n0\r\n146\r\n0.0\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nLTYPE\r\n  5\r\n2\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n3\r\n  0\r\nLTYPE\r\n  5\r\n24\r\n330\r\n2\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLinetypeTableRecord\r\n  2\r\nByBlock\r\n 70\r\n0\r\n  3\r\n\r\n 72\r\n65\r\n 73\r\n0\r\n 40\r\n0.0\r\n  0\r\nLTYPE\r\n  5\r\n25\r\n330\r\n2\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLinetypeTableRecord\r\n  2\r\nByLayer\r\n 70\r\n0\r\n  3\r\n\r\n 72\r\n65\r\n 73\r\n0\r\n 40\r\n0.0\r\n  0\r\nLTYPE\r\n  5\r\n26\r\n330\r\n2\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLinetypeTableRecord\r\n  2\r\nContinuous\r\n 70\r\n0\r\n  3\r\n\r\n 72\r\n65\r\n 73\r\n0\r\n 40\r\n0.0\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nLAYER\r\n  5\r\n1\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n8\r\n  0\r\nLAYER\r\n  5\r\n27\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\n0\r\n 70\r\n0\r\n 62\r\n7\r\n  6\r\nContinuous\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nLAYER\r\n  5\r\n28\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\nDefpoints\r\n 70\r\n0\r\n 62\r\n7\r\n  6\r\nContinuous\r\n290\r\n0\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nLAYER\r\n  5\r\n2F\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\nBASE\r\n 70\r\n0\r\n 62\r\n7\r\n  6\r\nContinuous\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nLAYER\r\n  5\r\n30\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\nGRID\r\n 70\r\n0\r\n 62\r\n8\r\n  6\r\nContinuous\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nLAYER\r\n  5\r\n31\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\nSECTIONS\r\n 70\r\n0\r\n 62\r\n1\r\n  6\r\nContinuous\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nLAYER\r\n  5\r\n32\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\nPOLES\r\n 70\r\n0\r\n 62\r\n2\r\n  6\r\nContinuous\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nLAYER\r\n  5\r\n33\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\nPLATES\r\n 70\r\n0\r\n 62\r\n4\r\n  6\r\nContinuous\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nLAYER\r\n  5\r\n34\r\n330\r\n1\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord\r\n  2\r\nLABELS\r\n 70\r\n0\r\n 62\r\n7\r\n  6\r\nContinuous\r\n370\r\n-3\r\n390\r\n13\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nSTYLE\r\n  5\r\n5\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n1\r\n  0\r\nSTYLE\r\n  5\r\n29\r\n330\r\n5\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbTextStyleTableRecord\r\n  2\r\nStandard\r\n 70\r\n0\r\n 40\r\n0.0\r\n 41\r\n1.0\r\n 50\r\n0.0\r\n 71\r\n0\r\n 42\r\n2.5\r\n  3\r\ntxt\r\n  4\r\n\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nVIEW\r\n  5\r\n7\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n0\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nUCS\r\n  5\r\n6\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n0\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nAPPID\r\n  5\r\n3\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n3\r\n  0\r\nAPPID\r\n  5\r\n2A\r\n330\r\n3\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbRegAppTableRecord\r\n  2\r\nACAD\r\n 70\r\n0\r\n  0\r\nAPPID\r\n  5\r\n35\r\n330\r\n3\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbRegAppTableRecord\r\n  2\r\nHATCHBACKGROUNDCOLOR\r\n 70\r\n0\r\n  0\r\nAPPID\r\n  5\r\n36\r\n330\r\n3\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbRegAppTableRecord\r\n  2\r\nEZDXF\r\n 70\r\n0\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nDIMSTYLE\r\n  5\r\n4\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n1\r\n100\r\nAcDbDimStyleTable\r\n  0\r\nDIMSTYLE\r\n105\r\n2B\r\n330\r\n4\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbDimStyleTableRecord\r\n  2\r\nStandard\r\n 70\r\n0\r\n  3\r\n\r\n  4\r\n\r\n 40\r\n1.0\r\n 41\r\n2.5\r\n 42\r\n0.625\r\n 43\r\n3.75\r\n 44\r\n1.25\r\n 45\r\n0.0\r\n 46\r\n0.0\r\n 47\r\n0.0\r\n 48\r\n0.0\r\n140\r\n2.5\r\n141\r\n2.5\r\n142\r\n0.0\r\n143\r\n0.03937007874\r\n144\r\n1.0\r\n145\r\n0.0\r\n146\r\n1.0\r\n147\r\n0.625\r\n148\r\n0.0\r\n 71\r\n0\r\n 72\r\n0\r\n 73\r\n0\r\n 74\r\n0\r\n 75\r\n0\r\n 76\r\n0\r\n 77\r\n1\r\n 78\r\n8\r\n 79\r\n3\r\n170\r\n0\r\n171\r\n3\r\n172\r\n1\r\n173\r\n0\r\n174\r\n0\r\n175\r\n0\r\n176\r\n0\r\n177\r\n0\r\n178\r\n0\r\n179\r\n2\r\n271\r\n2\r\n272\r\n2\r\n273\r\n2\r\n274\r\n3\r\n275\r\n0\r\n276\r\n0\r\n277\r\n2\r\n278\r\n44\r\n279\r\n0\r\n280\r\n0\r\n281\r\n0\r\n282\r\n0\r\n283\r\n0\r\n284\r\n8\r\n285\r\n0\r\n286\r\n0\r\n288\r\n0\r\n289\r\n3\r\n371\r\n-2\r\n372\r\n-2\r\n  0\r\nENDTAB\r\n  0\r\nTABLE\r\n  2\r\nBLOCK_RECORD\r\n  5\r\n9\r\n330\r\n0\r\n100\r\nAcDbSymbolTable\r\n 70\r\n2\r\n  0\r\nBLOCK_RECORD\r\n  5\r\n17\r\n330\r\n9\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbBlockTableRecord\r\n  2\r\n*Model_Space\r\n340\r\n1A\r\n  0\r\nBLOCK_RECORD\r\n  5\r\n1B\r\n330\r\n9\r\n100\r\nAcDbSymbolTableRecord\r\n100\r\nAcDbBlockTableRecord\r\n  2\r\n*Paper_Space\r\n340\r\n1E\r\n  0\r\nENDTAB\r\n  0\r\nENDSEC\r\n  0\r\nSECTION\r\n  2\r\nBLOCKS\r\n  0\r\nBLOCK\r\n  5\r\n18\r\n330\r\n17\r\n100\r\nAcDbEntity\r\n  8\r\n0\r\n100\r\nAcDbBlockBegin\r\n  2\r\n*Model_Space\r\n 70\r\n0\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  3\r\n*Model_Space\r\n  1\r\n\r\n  0\r\nENDBLK\r\n  5\r\n19\r\n330\r\n17\r\n100\r\nAcDbEntity\r\n  8\r\n0\r\n100\r\nAcDbBlockEnd\r\n  0\r\nBLOCK\r\n  5\r\n1C\r\n330\r\n1B\r\n100\r\nAcDbEntity\r\n  8\r\n0\r\n100\r\nAcDbBlockBegin\r\n  2\r\n*Paper_Space\r\n 70\r\n0\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 30\r\n0.0\r\n  3\r\n*Paper_Space\r\n  1\r\n\r\n  0\r\nENDBLK\r\n  5\r\n1D\r\n330\r\n1B\r\n100\r\nAcDbEntity\r\n  8\r\n0\r\n100\r\nAcDbBlockEnd\r\n  0\r\nENDSEC\r\n  0\r\nSECTION\r\n  2\r\nENTITIES\r\n", "  0\r\nENDSEC\r\n  0\r\nSECTION\r\n  2\r\nOBJECTS\r\n  0\r\nDICTIONARY\r\n  5\r\nA\r\n330\r\n0\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  3\r\nACAD_COLOR\r\n350\r\nB\r\n  3\r\nACAD_GROUP\r\n350\r\nC\r\n  3\r\nACAD_LAYOUT\r\n350\r\nD\r\n  3\r\nACAD_MATERIAL\r\n350\r\nE\r\n  3\r\nACAD_MLEADERSTYLE\r\n350\r\nF\r\n  3\r\nACAD_MLINESTYLE\r\n350\r\n10\r\n  3\r\nACAD_PLOTSETTINGS\r\n350\r\n11\r\n  3\r\nACAD_PLOTSTYLENAME\r\n350\r\n12\r\n  3\r\nACAD_SCALELIST\r\n350\r\n14\r\n  3\r\nACAD_TABLESTYLE\r\n350\r\n15\r\n  3\r\nACAD_VISUALSTYLE\r\n350\r\n16\r\n  3\r\nEZDXF_META\r\n350\r\n2D\r\n  0\r\nDICTIONARY\r\n  5\r\nB\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  0\r\nDICTIONARY\r\n  5\r\nC\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  0\r\nDICTIONARY\r\n  5\r\nD\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  3\r\nModel\r\n350\r\n1A\r\n  3\r\nLayout1\r\n350\r\n1E\r\n  0\r\nDICTIONARY\r\n  5\r\nE\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  3\r\nByBlock\r\n350\r\n1F\r\n  3\r\nByLayer\r\n350\r\n20\r\n  3\r\nGlobal\r\n350\r\n21\r\n  0\r\nDICTIONARY\r\n  5\r\nF\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  3\r\nStandard\r\n350\r\n2C\r\n  0\r\nDICTIONARY\r\n  5\r\n10\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  3\r\nStandard\r\n350\r\n22\r\n  0\r\nDICTIONARY\r\n  5\r\n11\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  0\r\nACDBDICTIONARYWDFLT\r\n  5\r\n12\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  3\r\nNormal\r\n350\r\n13\r\n100\r\nAcDbDictionaryWithDefault\r\n340\r\n13\r\n  0\r\nACDBPLACEHOLDER\r\n  5\r\n13\r\n330\r\n12\r\n  0\r\nDICTIONARY\r\n  5\r\n14\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  0\r\nDICTIONARY\r\n  5\r\n15\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  0\r\nDICTIONARY\r\n  5\r\n16\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n281\r\n1\r\n  0\r\nLAYOUT\r\n  5\r\n1A\r\n330\r\nD\r\n100\r\nAcDbPlotSettings\r\n  1\r\n\r\n  4\r\nA3\r\n  6\r\n\r\n 40\r\n7.5\r\n 41\r\n20.0\r\n 42\r\n7.5\r\n 43\r\n20.0\r\n 44\r\n420.0\r\n 45\r\n297.0\r\n 46\r\n0.0\r\n 47\r\n0.0\r\n 48\r\n0.0\r\n 49\r\n0.0\r\n140\r\n0.0\r\n141\r\n0.0\r\n142\r\n1.0\r\n143\r\n1.0\r\n 70\r\n1024\r\n 72\r\n1\r\n 73\r\n0\r\n 74\r\n5\r\n  7\r\n\r\n 75\r\n16\r\n 76\r\n0\r\n 77\r\n2\r\n 78\r\n300\r\n147\r\n1.0\r\n148\r\n0.0\r\n149\r\n0.0\r\n100\r\nAcDbLayout\r\n  1\r\nModel\r\n 70\r\n1\r\n 71\r\n0\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 11\r\n420.0\r\n 21\r\n297.0\r\n 12\r\n0.0\r\n 22\r\n0.0\r\n 32\r\n0.0\r\n 14\r\n1e+20\r\n 24\r\n1e+20\r\n 34\r\n1e+20\r\n 15\r\n-1e+20\r\n 25\r\n-1e+20\r\n 35\r\n-1e+20\r\n146\r\n0.0\r\n 13\r\n0.0\r\n 23\r\n0.0\r\n 33\r\n0.0\r\n 16\r\n1.0\r\n 26\r\n0.0\r\n 36\r\n0.0\r\n 17\r\n0.0\r\n 27\r\n1.0\r\n 37\r\n0.0\r\n 76\r\n1\r\n330\r\n17\r\n  0\r\nLAYOUT\r\n  5\r\n1E\r\n330\r\nD\r\n100\r\nAcDbPlotSettings\r\n  1\r\n\r\n  4\r\nA3\r\n  6\r\n\r\n 40\r\n7.5\r\n 41\r\n20.0\r\n 42\r\n7.5\r\n 43\r\n20.0\r\n 44\r\n420.0\r\n 45\r\n297.0\r\n 46\r\n0.0\r\n 47\r\n0.0\r\n 48\r\n0.0\r\n 49\r\n0.0\r\n140\r\n0.0\r\n141\r\n0.0\r\n142\r\n1.0\r\n143\r\n1.0\r\n 70\r\n0\r\n 72\r\n1\r\n 73\r\n0\r\n 74\r\n5\r\n  7\r\n\r\n 75\r\n16\r\n 76\r\n0\r\n 77\r\n2\r\n 78\r\n300\r\n147\r\n1.0\r\n148\r\n0.0\r\n149\r\n0.0\r\n100\r\nAcDbLayout\r\n  1\r\nLayout1\r\n 70\r\n1\r\n 71\r\n1\r\n 10\r\n0.0\r\n 20\r\n0.0\r\n 11\r\n420.0\r\n 21\r\n297.0\r\n 12\r\n0.0\r\n 22\r\n0.0\r\n 32\r\n0.0\r\n 14\r\n1e+20\r\n 24\r\n1e+20\r\n 34\r\n1e+20\r\n 15\r\n-1e+20\r\n 25\r\n-1e+20\r\n 35\r\n-1e+20\r\n146\r\n0.0\r\n 13\r\n0.0\r\n 23\r\n0.0\r\n 33\r\n0.0\r\n 16\r\n1.0\r\n 26\r\n0.0\r\n 36\r\n0.0\r\n 17\r\n0.0\r\n 27\r\n1.0\r\n 37\r\n0.0\r\n 76\r\n1\r\n330\r\n1B\r\n  0\r\nMATERIAL\r\n  5\r\n1F\r\n102\r\n{ACAD_REACTORS\r\n330\r\nE\r\n102\r\n}\r\n330\r\nE\r\n100\r\nAcDbMaterial\r\n  1\r\nByBlock\r\n  2\r\n\r\n 70\r\n0\r\n 40\r\n1.0\r\n 71\r\n1\r\n 41\r\n1.0\r\n 91\r\n-1023410177\r\n 42\r\n1.0\r\n 72\r\n1\r\n  3\r\n\r\n 73\r\n1\r\n 74\r\n1\r\n 75\r\n1\r\n 44\r\n0.5\r\n 73\r\n0\r\n 45\r\n1.0\r\n 46\r\n1.0\r\n 77\r\n1\r\n  4\r\n\r\n 78\r\n1\r\n 79\r\n1\r\n170\r\n1\r\n 48\r\n1.0\r\n171\r\n1\r\n  6\r\n\r\n172\r\n1\r\n173\r\n1\r\n174\r\n1\r\n140\r\n1.0\r\n141\r\n1.0\r\n175\r\n1\r\n  7\r\n\r\n176\r\n1\r\n177\r\n1\r\n178\r\n1\r\n143\r\n1.0\r\n179\r\n1\r\n  8\r\n\r\n270\r\n1\r\n271\r\n1\r\n272\r\n1\r\n145\r\n1.0\r\n146\r\n1.0\r\n273\r\n1\r\n  9\r\n\r\n274\r\n1\r\n275\r\n1\r\n276\r\n1\r\n 42\r\n1.0\r\n 72\r\n1\r\n  3\r\n\r\n 73\r\n1\r\n 74\r\n1\r\n 75\r\n1\r\n 94\r\n63\r\n  0\r\nMATERIAL\r\n  5\r\n20\r\n102\r\n{ACAD_REACTORS\r\n330\r\nE\r\n102\r\n}\r\n330\r\nE\r\n100\r\nAcDbMaterial\r\n  1\r\nByLayer\r\n  2\r\n\r\n 70\r\n0\r\n 40\r\n1.0\r\n 71\r\n1\r\n 41\r\n1.0\r\n 91\r\n-1023410177\r\n 42\r\n1.0\r\n 72\r\n1\r\n  3\r\n\r\n 73\r\n1\r\n 74\r\n1\r\n 75\r\n1\r\n 44\r\n0.5\r\n 73\r\n0\r\n 45\r\n1.0\r\n 46\r\n1.0\r\n 77\r\n1\r\n  4\r\n\r\n 78\r\n1\r\n 79\r\n1\r\n170\r\n1\r\n 48\r\n1.0\r\n171\r\n1\r\n  6\r\n\r\n172\r\n1\r\n173\r\n1\r\n174\r\n1\r\n140\r\n1.0\r\n141\r\n1.0\r\n175\r\n1\r\n  7\r\n\r\n176\r\n1\r\n177\r\n1\r\n178\r\n1\r\n143\r\n1.0\r\n179\r\n1\r\n  8\r\n\r\n270\r\n1\r\n271\r\n1\r\n272\r\n1\r\n145\r\n1.0\r\n146\r\n1.0\r\n273\r\n1\r\n  9\r\n\r\n274\r\n1\r\n275\r\n1\r\n276\r\n1\r\n 42\r\n1.0\r\n 72\r\n1\r\n  3\r\n\r\n 73\r\n1\r\n 74\r\n1\r\n 75\r\n1\r\n 94\r\n63\r\n  0\r\nMATERIAL\r\n  5\r\n21\r\n102\r\n{ACAD_REACTORS\r\n330\r\nE\r\n102\r\n}\r\n330\r\nE\r\n100\r\nAcDbMaterial\r\n  1\r\nGlobal\r\n  2\r\n\r\n 70\r\n0\r\n 40\r\n1.0\r\n 71\r\n1\r\n 41\r\n1.0\r\n 91\r\n-1023410177\r\n 42\r\n1.0\r\n 72\r\n1\r\n  3\r\n\r\n 73\r\n1\r\n 74\r\n1\r\n 75\r\n1\r\n 44\r\n0.5\r\n 73\r\n0\r\n 45\r\n1.0\r\n 46\r\n1.0\r\n 77\r\n1\r\n  4\r\n\r\n 78\r\n1\r\n 79\r\n1\r\n170\r\n1\r\n 48\r\n1.0\r\n171\r\n1\r\n  6\r\n\r\n172\r\n1\r\n173\r\n1\r\n174\r\n1\r\n140\r\n1.0\r\n141\r\n1.0\r\n175\r\n1\r\n  7\r\n\r\n176\r\n1\r\n177\r\n1\r\n178\r\n1\r\n143\r\n1.0\r\n179\r\n1\r\n  8\r\n\r\n270\r\n1\r\n271\r\n1\r\n272\r\n1\r\n145\r\n1.0\r\n146\r\n1.0\r\n273\r\n1\r\n  9\r\n\r\n274\r\n1\r\n275\r\n1\r\n276\r\n1\r\n 42\r\n1.0\r\n 72\r\n1\r\n  3\r\n\r\n 73\r\n1\r\n 74\r\n1\r\n 75\r\n1\r\n 94\r\n63\r\n  0\r\nMLINESTYLE\r\n  5\r\n22\r\n102\r\n{ACAD_REACTORS\r\n330\r\n10\r\n102\r\n}\r\n330\r\n10\r\n100\r\nAcDbMlineStyle\r\n  2\r\nStandard\r\n 70\r\n0\r\n  3\r\n\r\n 62\r\n256\r\n 51\r\n90.0\r\n 52\r\n90.0\r\n 71\r\n2\r\n 49\r\n0.5\r\n 62\r\n256\r\n  6\r\nBYLAYER\r\n 49\r\n-0.5\r\n 62\r\n256\r\n  6\r\nBYLAYER\r\n  0\r\nMLEADERSTYLE\r\n  5\r\n2C\r\n102\r\n{ACAD_REACTORS\r\n330\r\nF\r\n102\r\n}\r\n330\r\nF\r\n100\r\nAcDbMLeaderStyle\r\n179\r\n2\r\n170\r\n2\r\n171\r\n1\r\n172\r\n0\r\n 90\r\n2\r\n 40\r\n0.0\r\n 41\r\n0.0\r\n173\r\n1\r\n 91\r\n-1056964608\r\n 92\r\n-2\r\n290\r\n1\r\n 42\r\n2.0\r\n291\r\n1\r\n 43\r\n8.0\r\n  3\r\nStandard\r\n 44\r\n4.0\r\n300\r\n\r\n342\r\n29\r\n174\r\n1\r\n175\r\n1\r\n176\r\n0\r\n178\r\n1\r\n 93\r\n-1056964608\r\n 45\r\n4.0\r\n292\r\n0\r\n297\r\n0\r\n 46\r\n4.0\r\n 94\r\n-1056964608\r\n 47\r\n1.0\r\n 49\r\n1.0\r\n140\r\n1.0\r\n294\r\n1\r\n141\r\n0.0\r\n177\r\n0\r\n142\r\n1.0\r\n295\r\n0\r\n296\r\n0\r\n143\r\n3.75\r\n271\r\n0\r\n272\r\n9\r\n273\r\n9\r\n  0\r\nDICTIONARY\r\n  5\r\n2D\r\n330\r\nA\r\n100\r\nAcDbDictionary\r\n280\r\n1\r\n281\r\n1\r\n  3\r\nCREATED_BY_EZDXF\r\n350\r\n2E\r\n  3\r\nWRITTEN_BY_EZDXF\r\n350\r\n37\r\n  0\r\nDICTIONARYVAR\r\n  5\r\n2E\r\n330\r\n2D\r\n100\r\nDictionaryVariables\r\n280\r\n0\r\n  1\r\n1.4.5 @ 2026-12-01T04:01:06.181237+00:00\r\n  0\r\nDICTIONARYVAR\r\n  5\r\n37\r\n330\r\n2D\r\n100\r\nDictionaryVariables\r\n280\r\n0\r\n  1\r\n1.4.5 @ 2026-12-01T04:01:06.181967+00:00\r\n  0\r\nENDSEC\r\n  0\r\nEOF\r\n"];
+function dxf(){
+ const records=[];function group(...args){records.push(...args)}
+ const ln=(layer,a,b)=>group(0,'LINE',8,layer,10,a[0],20,a[1],30,0,11,b[0],21,b[1],31,0);
+ function perimeter(layer,pts){pts.forEach((p,i)=>ln(layer,p,pts[(i+1)%pts.length]))}
+ perimeter('BASE',[[0,0],[30,0],[30,16],[0,16]]);
+ for(let x=1;x<30;x++)ln('GRID',[x,0],[x,16]);for(let y=1;y<16;y++)ln('GRID',[0,y],[30,y]);
+ for(const o of items){
+ if(o.type==='pole')group(0,'CIRCLE',8,'POLES',10,o.x,20,o.y,30,0,40,o.a/2);
+ else perimeter(o.type==='plate'?'PLATES':'SECTIONS',outline(o));
+ const name=o.name.replace(/[^\x20-\x7e]/g,ch=>'\\U+'+ch.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
+ group(0,'TEXT',8,'LABELS',10,o.x+.08,20,o.y+.08,30,0,40,.18,1,name);
+ }
+ // Modern entities require the base and geometry subclass markers.
+ const out=[];let start=0,handle=4096;
+ while(start<records.length){
+ let end=start+2;while(end<records.length&&records[end]!==0)end+=2;
+ const kind=records[start+1];out.push(0,kind,5,(handle++).toString(16),330,'17',100,'AcDbEntity',8,records[start+3],100,{LINE:'AcDbLine',CIRCLE:'AcDbCircle',TEXT:'AcDbText'}[kind],...records.slice(start+4,end));
+ if(kind==='TEXT')out.push(100,'AcDbText');start=end;
+ }
+ return dxfTemplate[0].replace('HANDSEED_VARIABLE',handle.toString(16))+out.join('\r\n')+'\r\n'+dxfTemplate[1];
+}
+function obj(){
+ const out=['# Ground Bangkok Void Grid | metres | Z up','# Base perimeter is a line loop. Named sections are line loops.'];let index=1;
+ const vert=p=>out.push('v '+p.map(n=>String(n)).join(' '));
+ function loop(name,points){out.push('o '+name);points.forEach(vert);out.push('l '+points.map((_,i)=>index+i).concat(index).join(' '));index+=points.length}
+ loop('BASE_30x16',[[0,0,0],[30,0,0],[30,16,0],[0,16,0]]);
+ items.forEach((o,k)=>{
+ const id=String(k+1).padStart(3,'0')+'_'+o.name.replace(/[^\p{L}\p{N}_.-]/gu,'_');out.push('# '+o.name+' | '+templates[o.type].label+(o.parent?' | section '+o.parent:''));
+ if(o.type==='section'){loop(id,outline(o).map(p=>[...p,0]));return}
+ const m=faces(o),n=m.rings;out.push('o '+id);m.vertices.forEach(vert);
+ const ii=Array.from({length:n},(_,i)=>index+i);
+ out.push('f '+ii.slice().reverse().join(' '));
+ for(let i=0;i<n;i++){const j=(i+1)%n;out.push('f '+[ii[i],ii[j],ii[j]+n,ii[i]+n].join(' '))}
+ out.push('f '+ii.map(v=>v+n).join(' '));index+=2*n;
+ });return out.join('\n')+'\n';
+}
+
+const siteBasis={"lon": 100.5860858691921, "lat": 13.8994397099355, "ex": -0.503163215763118, "ny": -0.8641914014284787, "eastScale": 108080.80369974281, "northScale": 110638.3788516504};
+function kml(){
+ const ns='http://www.opengis.net/kml/2.2';
+ const doc=document.implementation.createDocument(ns,'kml',null);
+ function child(parent,tag,text){const el=doc.createElementNS(ns,tag);if(text!==undefined)el.textContent=text;parent.appendChild(el);return el}
+ const project=child(doc.documentElement,'Document');child(project,'name','Ground Bangkok | Void Grid 30 × 16');
+ child(project,'description','Origin P0 from the supplied G.kml perimeter. X follows P0 toward P1 and Y points toward the P3 side. One grid cell is one metre. Site registration is approximate. Heights are relative to terrain.');
+ function geo(p){const [x,y,z]=p,b=siteBasis;return [(b.lon+(b.ex*x-b.ny*y)/b.eastScale).toFixed(12),(b.lat+(b.ny*x+b.ex*y)/b.northScale).toFixed(12),String(z)].join(',')}
+ function path(parent,pts){
+ const geom=child(parent,'LineString');child(geom,'altitudeMode','relativeToGround');child(geom,'coordinates',pts.map(geo).join(' '));}
+ function polygon(parent,pts){const g=child(parent,'Polygon');child(g,'altitudeMode','relativeToGround');const ring=child(child(g,'outerBoundaryIs'),'LinearRing');child(ring,'coordinates',pts.concat([pts[0]]).map(geo).join(' '))}
+ for(const [name,line,fill] of [['grid','77857971','00000000'],['section','ff7d86f1','447d86f1'],['plate','ffd1c9b7','c4adA38e'],['pole','ff818aff','d68991eb']]){
+ const st=child(project,'Style');st.setAttribute('id',name);const ls=child(st,'LineStyle');child(ls,'color',line);child(ls,'width',name==='grid'?'1':'2');child(child(st,'PolyStyle'),'color',fill.toLowerCase());
+ }
+ const grid=child(project,'Placemark');child(grid,'name','Base grid · 1 m');child(grid,'styleUrl','#grid');const base=child(grid,'MultiGeometry');
+ for(let x=0;x<=30;x++)path(base,[[x,0,0],[x,16,0]]);for(let y=0;y<=16;y++)path(base,[[0,y,0],[30,y,0]]);
+ for(const o of items){
+ const mark=child(project,'Placemark');child(mark,'name',o.name);child(mark,'description',format(o));child(mark,'styleUrl','#'+o.type);
+ const ext=child(mark,'ExtendedData');
+ function field(k,v){const d=child(ext,'Data');d.setAttribute('name',k);child(d,'value',String(v))}
+ field('tool',o.type);field('section',o.parent);field('x_m',o.x);field('y_m',o.y);field('base_z_m',o.z);
+ if(o.type==='section'){polygon(mark,outline(o).map(p=>[...p,0]));continue}
+ const geom=child(mark,'MultiGeometry'),m=faces(o),n=m.rings,v=m.vertices;
+ polygon(geom,v.slice(0,n).reverse());polygon(geom,v.slice(n));
+ for(let i=0;i<n;i++){const j=(i+1)%n;polygon(geom,[v[i],v[j],v[j+n],v[i+n]])}
+ }
+ return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc);
+}
+
+const exporters={kml:['Ground_Bangkok.kml',kml,'application/vnd.google-earth.kml+xml'],csv:['Build_schedule.csv',csv,'text/csv;charset=utf-8'],svg:['Drawing.svg',svgExport,'image/svg+xml'],dxf:['Plan.dxf',dxf,'application/dxf'],obj:['Construction.obj',obj,'text/plain;charset=utf-8']};
+function performExport(type){
+ try{const [filename,fn,mime]=exporters[type];download('Void_Grid_'+filename,fn(),mime);tell('Exported '+filename+' from the build list.')}catch(e){tell('Export failed. '+e.message,true)}
+}
+$('plan').onclick=()=>view('plan');$('iso').onclick=()=>view('iso');
+$('drawing').addEventListener('click',e=>{if(currentView!=='plan')return;const p=position(e);if(p){$('x').value=p[0];$('y').value=p[1];updateFromForm()}});
+$('drawing').addEventListener('pointermove',e=>{if(currentView!=='plan')return;const p=position(e);$('readout').textContent=p?'X '+p[0]+'   Y '+p[1]:'X —   Y —'});
+for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>reset(b.dataset.tool,b.dataset.tool==='section'?'':$('parent').value);
+$('fields').addEventListener('input',updateFromForm);$('cmd').addEventListener('input',updateFromCommand);
+$('commit').onclick=commit;$('cancel').onclick=()=>reset(tool);
+for(const el of [$('fields'),$('cmd')])el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)commit()}});
+$('undo').onclick=()=>undoOrRedo(false);$('redo').onclick=()=>undoOrRedo(true);
+for(const [type,name] of [['section','Bay'],['pole','Pole'],['plate','Plate']]){
+ const b=document.createElement('button');b.textContent=name+' example';b.onclick=()=>{
+ editing=null;const o={type,name:nextName(type),x:type==='section'?2:4.5,y:type==='section'?2:3.5,a:templates[type].values[0],b:templates[type].values[1],z:0,parent:''};
+ $('cmd').value=format(o);updateFromCommand();list();$('cmd').focus()};
+ $('examples').append(b);
+}
+$('save').onclick=()=>{download('Void_Grid_Project.json',JSON.stringify(fileData(items),null,2),'application/json');tell('Saved project JSON with '+items.length+' items.')};
+let importMode='open';
+$('open').onclick=()=>{importMode='open';$('openFile').click()};
+$('combine').onclick=()=>{importMode='combine';$('openFile').click()};
+$('openFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>maxFile)fail('Choose a project smaller than 16 MB.');const next=readData(await f.text());if(importMode==='combine'){combine(next);return}change(next);reset('pole');tell('Opened '+f.name+'. Undo restores the previous project.')}catch(e){tell('Open failed. '+e.message,true)}};
+$('exportBtn').onclick=()=>{$('exportMenu').hidden=!$('exportMenu').hidden;$('exportBtn').setAttribute('aria-expanded',String(!$('exportMenu').hidden))};
+document.addEventListener('click',e=>{if(!e.target.closest('.exportWrap')){$('exportMenu').hidden=true;$('exportBtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('exportMenu').hidden){$('exportMenu').hidden=true;$('exportBtn').setAttribute('aria-expanded','false');$('exportBtn').focus()}});
+for(const b of document.querySelectorAll('[data-export]'))b.onclick=()=>{performExport(b.dataset.export);$('exportMenu').hidden=true;$('exportBtn').setAttribute('aria-expanded','false')};
+window.addEventListener('storage',e=>{if(!embedded&&storageAvailable&&(e.key===key||e.key===null)&&e.newValue!==diskState){$('saveState').textContent='Updated in another window';tell('Another window updated this project. Save JSON for a copy or reload to see the latest.',true)}});
+const cameraHome = {yaw: 38, pitch: 33, zoom: 1};
+let camera = {...cameraHome};
+const themeKey = 'ground-bangkok.void-grid.theme';
+const cameraKey = 'ground-bangkok.void-grid.orbit';
+const embedded = window.parent !== window && new URLSearchParams(location.search).get('mode') === 'workspace';
+let host = null;
+function cap(value, min, max) { return Math.min(max, Math.max(min, value)) }
+function safeCamera(value) {
+ const raw=value||{}, finite=(k)=>Number.isFinite(raw[k])?raw[k]:cameraHome[k];
+ return {yaw:((finite('yaw')%360)+360)%360,pitch:cap(finite('pitch'),-85,85),zoom:cap(finite('zoom'),.25,6)};
+}
+function localRead(k){try{return localStorage.getItem(k)}catch{return null}}
+function localWrite(k,v){try{localStorage.setItem(k,v)}catch{}}
+let renderFrame=0;
+function redrawCamera(){
+ camera=safeCamera(camera);
+ if(document.hidden){draw();return}
+ if(!renderFrame)renderFrame=requestAnimationFrame(()=>{renderFrame=0;draw()});
+}
+function rememberCamera(){
+ if(embedded){if(host)host.onCamera({...camera})}
+ else localWrite(cameraKey,JSON.stringify(camera));
+}
+function applyEditorTheme(theme) {
+ const redline=theme==='redline';
+ document.body.classList.toggle('redline',redline);
+ $('editorTheme').textContent=redline?'◐ Redline':'◐ Light';
+ draw();
+}
+const palettes={
+ light:{bg:'#f4f5f7',plane:'#f4f5f7',grid:'rgba(75,82,91,.095)',major:'#bec4cb',border:'#a4adb6',text:'#525e69',accent:'#ba2735',zone:'#b93541',sectionFill:'#df3d45',pole:'#b93b43',plate:'#465e73',plateFill:'#7896a9',poleFill:'#d34d57',preview:'#805708',halo:'#f4f5f7',faceEdge:'#45535a',plateTop:'#94aeba',plateSide:'#627d8d',poleTop:'#ec8b8e',poleSide:'#c65059',previewTop:'#dfc785',previewSide:'#ad8d4f'},
+ redline:{bg:'#0a0b0e',plane:'#0a0b0e',grid:'rgba(237,48,67,.13)',major:'#542d39',border:'#68434b',text:'#c6b8bc',accent:'#ff5261',zone:'#ff858d',sectionFill:'#a34450',pole:'#ff8a81',plate:'#b7c9d1',plateFill:'#8ba7b3',poleFill:'#df6a62',preview:'#ffdca0',halo:'#0a0b0e',faceEdge:'#343b3e',plateTop:'#8ea3ad',plateSide:'#536976',poleTop:'#eb9189',poleSide:'#ba645e',previewTop:'#e5c18a',previewSide:'#9e774d'}
+};
+const palette=()=>document.body.classList.contains('redline')?palettes.redline:palettes.light;
+function installOrbit(){
+ const svg=$('drawing'), pointers=new Map();
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ svg.addEventListener('pointerdown',e=>{
+  if(currentView!=='iso'||e.button!==0)return;
+  e.preventDefault();svg.focus();svg.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.classList.add('orbiting');
+ });
+ svg.addEventListener('pointermove',e=>{
+  if(currentView!=='iso'||!pointers.has(e.pointerId))return;
+  const prev=pointers.get(e.pointerId),pt={x:e.clientX,y:e.clientY};
+  const other=[...pointers].find(([id])=>id!==e.pointerId);
+  if(other){const d=dist(prev,other[1]);if(d>0)camera.zoom*=dist(pt,other[1])/d}
+  else {camera.yaw+=(pt.x-prev.x)*.46;camera.pitch-=(pt.y-prev.y)*.38}
+  pointers.set(e.pointerId,pt);redrawCamera();
+ });
+ function end(e){if(!pointers.delete(e.pointerId))return;if(!pointers.size){svg.classList.remove('orbiting');rememberCamera()}}
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,end);
+ let wheelTimer;
+ svg.addEventListener('wheel',e=>{
+  if(currentView!=='iso')return;
+  e.preventDefault();const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+  camera.zoom*=Math.exp(-cap(pixels,-520,520)*.0018);redrawCamera();
+  clearTimeout(wheelTimer);wheelTimer=setTimeout(rememberCamera,140);
+ },{passive:false});
+ svg.addEventListener('keydown',e=>{
+  if(currentView!=='iso')return;
+  const actions={ArrowLeft:()=>camera.yaw-=10,ArrowRight:()=>camera.yaw+=10,ArrowUp:()=>camera.pitch+=8,ArrowDown:()=>camera.pitch-=8,'+':()=>camera.zoom*=1.2,'=':()=>camera.zoom*=1.2,'-':()=>camera.zoom/=1.2,Home:()=>camera={...cameraHome}};
+  if(!Object.prototype.hasOwnProperty.call(actions,e.key))return;
+  e.preventDefault();actions[e.key]();redrawCamera();rememberCamera();
+ });
+ $('resetOrbit').onclick=()=>{camera={...cameraHome};draw();rememberCamera();svg.focus()};
+}
+function combine(objects){
+ validate(objects);
+ if(!objects.length)fail('The selected combination is empty.');
+ const reserved=new Set(items.map(o=>o.name.toLowerCase())),renamed=new Map();
+ // Keep names that are already unique, even if they match a generated suffix.
+ for(const o of objects){const k=o.name.toLowerCase();if(!reserved.has(k)){reserved.add(k);renamed.set(k,o.name)}}
+ for(const o of objects){const k=o.name.toLowerCase();if(renamed.has(k))continue;
+  let index=2,name;do{const suffix='_'+index++;name=o.name.slice(0,60-suffix.length)+suffix}while(reserved.has(name.toLowerCase()));
+  reserved.add(name.toLowerCase());renamed.set(k,name);
+ }
+ const copied=objects.map(o=>({...o,name:renamed.get(o.name.toLowerCase()),parent:o.parent?renamed.get(o.parent.toLowerCase()):''}));
+ change([...items,...copied]);reset(tool);
+ tell('Combined '+copied.length+' items at their original coordinates. Undo is available.');
+}
+function startEmbedded(options){
+ if(!embedded||host)throw Error('This editor is already open.');
+ const parsed=options.project?readData(JSON.stringify(options.project)):[];
+ host=options;items=parsed;undoStack=[];redoStack=[];camera=safeCamera(options.camera);
+ $('projectLabel').textContent=options.title;$('saveState').textContent='META module';
+ reset('pole');applyEditorTheme(options.theme);view(options.view==='iso'?'iso':'plan');
+ $('returnMeta').hidden=true;$('returnMeta').onclick=()=>host.close();
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('exportMenu').hidden)return;if(e.key==='Escape'&&!e.defaultPrevented)host.close()});
+}
+
+installOrbit();
+$('editorTheme').onclick=()=>{if(host){applyEditorTheme(host.toggleTheme());return}const theme=document.body.classList.contains('redline')?'light':'redline';localWrite(themeKey,theme);applyEditorTheme(theme)};
+if(embedded){
+ window.VoidGridEditor=Object.freeze({open:startEmbedded,getCamera:()=>({...camera}),setTheme:applyEditorTheme,combineProject(project){try{combine(readData(JSON.stringify(project)))}catch(e){tell(e.message,true)}}});
+}else{
+ load();try{camera=safeCamera(JSON.parse(localRead(cameraKey)))}catch{}
+ reset('pole');applyEditorTheme(localRead(themeKey)==='redline'?'redline':'light');
+}
+if(!storageAvailable)tell('Local autosave is unavailable. Use Save JSON to keep your project.');
+</script></body></html>
