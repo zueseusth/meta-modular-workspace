@@ -11,6 +11,7 @@ button.primary,button.active{background:var(--red);color:white;border-color:var(
 #drawing.orbit{touch-action:none;cursor:grab}#drawing.orbiting{cursor:grabbing}#drawing:focus-visible{outline:1px solid var(--red);outline-offset:-2px}
 .actions{flex-wrap:wrap;justify-content:flex-end}.brand{min-width:0}.top{flex-wrap:wrap}.brand small{max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){.top{align-items:start}.actions{justify-content:flex-start}.actions button{white-space:nowrap}.meta{margin-bottom:2px}}
+#placementTools{margin:0 0 13px}#placementTools label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.relative-tools{display:flex;align-items:stretch;gap:4px}.relative-tools select{flex:1;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:3px;font-family:var(--mono);font-size:12px}.relative-tools button{font-size:11px;white-space:nowrap;padding:7px}
 </style></head><body>
 <header class="top"><div class="brand"><span class="mark" aria-hidden="true"></span>GROUND BANGKOK <small id="projectLabel">Construction workspace</small></div><div class="actions"><button id="returnMeta" hidden>← Workspace</button><button id="editorTheme" class="ghost">◐ Light</button><span class="autosave" id="saveState">Local project</span><button id="open" class="ghost">Open JSON</button><button id="combine" class="ghost">Combine JSON</button><button id="save">Save JSON</button><div class="exportWrap"><button id="exportBtn" aria-expanded="false" aria-controls="exportMenu">Export ▾</button><div id="exportMenu" hidden><button data-export="csv">Build schedule <b>CSV</b></button><button data-export="svg">Current drawing <b>SVG</b></button><button data-export="dxf">CAD plan <b>DXF</b></button><button data-export="obj">3D geometry <b>OBJ</b></button><button data-export="kml">Ground Bangkok site <b>KML</b></button></div></div><input id="openFile" type="file" accept=".json,application/json" hidden></div></header>
 <main><div class="heading"><h1>Void grid</h1><div class="meta">30 × 16 m &nbsp;/&nbsp; 1 m cells</div></div>
@@ -20,9 +21,10 @@ button.primary,button.active{background:var(--red);color:white;border-color:var(
 <button class="tool" data-tool="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z" stroke="currentColor" fill="none" stroke-width="1.4" stroke-dasharray="4 2"/></svg>Section</button>
 <button class="tool" data-tool="pole"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4"><ellipse cx="12" cy="5" rx="6" ry="2.5"/><path d="M6 5v13c0 3.4 12 3.4 12 0V5"/></g></svg>Cylinder pole</button>
 <button class="tool" data-tool="plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z M2 10v4l10 5 10-5v-4 M12 15v4" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Square plate</button></div>
+<div id="placementTools" hidden><label for="placementSource">Place relative to an item</label><div class="relative-tools"><select id="placementSource" aria-label="Placement source"></select><button id="sameXYZ" type="button" title="Use the source X, Y and base Z">Same XYZ</button><button id="onTop" type="button" title="Use the source X, Y and highest elevation">Stack on top</button></div></div>
 <div class="fields" id="fields"><label class="full">Name<input id="name" autocomplete="off" maxlength="60"></label><label id="parentLabel" class="full">Build in<select id="parent"></select></label><label>X (m)<input id="x" type="number" step="any" placeholder="0–30"></label><label>Y (m)<input id="y" type="number" step="any" placeholder="0–16"></label><label><span id="dim1"></span><input id="a" type="number" step="any"></label><label><span id="dim2"></span><input id="b" type="number" step="any"></label><label id="poleOptions" class="full">Pole direction<select id="poleDirection"><option value="vertical">| &nbsp; Vertical</option><option value="horizontal">− &nbsp; Horizontal</option><option value="diagonal">/ &nbsp; Diagonal</option></select></label><label id="headingLabel" hidden>Plan heading (°)<input id="poleHeading" type="number" step="any" value="0"></label><label id="tiltLabel" hidden>Rise angle (°)<input id="poleTilt" type="number" min="-90" max="90" step="any" value="45"></label><label id="zLabel" class="full">Base Z (m)<input id="z" type="number" step="any" value="0"></label></div><p id="anchor" class="anchor subtle"></p>
 <div class="command"><label for="cmd">DIRECT COMMAND</label><input id="cmd" autocomplete="off" spellcheck="false" aria-describedby="help" placeholder="ADD POLE P01 AT 5 4 DIA 0.30 H 1.42"><div class="buttonrow"><button class="primary" id="commit">Add to grid ↵</button><button id="cancel" class="ghost" hidden>Cancel edit</button></div><div id="feedback" role="status" aria-live="polite" class="feedback"></div></div>
-<details class="practice"><summary>Practice commands</summary><p class="subtle" id="help">Load an example, adjust its values, then press Enter to build. Example positions use metres from the lower-left origin.</p><div id="examples"></div><p class="subtle">For a pole, use <code>LEN 3 DIR -</code> for horizontal or <code>LEN 3 DIR /</code> for diagonal after its diameter. <code>AZ</code> sets the plan heading and <code>TILT</code> sets the diagonal rise angle.</p><p class="subtle">Add <code>IN "name"</code> to place a pole or plate in a section. Add <code>Z 0.10</code> to raise its base.</p></details></section></div></main>
+<details class="practice"><summary>Practice commands</summary><p class="subtle" id="help">Load an example, adjust its values, then press Enter to build. Example positions use metres from the lower-left origin.</p><div id="examples"></div><p class="subtle">For a pole, use <code>LEN 3 DIR -</code> for horizontal or <code>LEN 3 DIR /</code> for diagonal after its diameter. <code>AZ</code> sets the plan heading and <code>TILT</code> sets the diagonal rise angle.</p><p class="subtle">Use <code>OVERLAP P01</code> to copy a piece at its exact coordinates. <code>STACK P01</code> puts its copy at the highest elevation of P01. Add <code>AS "name"</code> to name a copy.</p><p class="subtle">Add <code>IN "name"</code> to place a pole or plate in a section. Add <code>Z 0.10</code> to raise its base.</p></details></section></div></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -97,10 +99,35 @@ function syncPoleFields(){
  }
 }
 
+function topZ(o){
+ if(o.type==='section')return o.z;
+ return o.z+(o.type==='pole'?poleFrame(o).height:o.b);
+}
+function placement(o,onTop){
+ return {x:o.x,y:o.y,z:onTop?topZ(o):o.z};
+}
+function nameForPlacement(o){
+ if(editing!==null)return o;
+ const existing=items.find(item=>same(item.name,o.name));
+ if(existing&&existing.x===o.x&&existing.y===o.y&&existing.z===o.z)return {...o,name:nextName(o.type)};
+ return o;
+}
 function parse(raw){
  const words=tokenize(raw);
  const take=()=>words.shift();
  const expect=k=>{if((take()||'').toUpperCase()!==k)fail('Expected '+k+' in the command.')};
+ const action=(words[0]||'').toUpperCase();
+ if(action==='OVERLAP'||action==='STACK'){
+  if(editing!==null)fail('Finish or cancel the current edit before making a copy.');
+  take();const sourceName=take();if(!sourceName)fail('Enter the name of the item to copy.');
+  const source=items.find(o=>same(o.name,sourceName));
+  if(!source)fail('No item named “'+sourceName+'” is in the build list.');
+  if(action==='STACK'&&source.type==='section')fail('Choose a pole or plate to stack. Sections are flat grid regions.');
+  let name=nextName(source.type);
+  if(words.length){expect('AS');name=take();checkName(name)}
+  if(words.length)fail('Use '+action+' "source" or '+action+' "source" AS "new name".');
+  return {...source,...placement(source,action==='STACK'),name};
+ }
  expect('ADD');
  let type=(take()||'').toLowerCase();if(type==='cylinder'){expect('POLE');type='pole'}if(type==='square'){expect('PLATE');type='plate'}
  if(!Object.prototype.hasOwnProperty.call(templates,type))fail('Choose ADD SECTION, ADD POLE or ADD PLATE.');
@@ -121,7 +148,7 @@ function parse(raw){
    direction=token==='|'?'vertical':token==='-'?'horizontal':token==='/'?'diagonal':token;
   }
  }
- return {type,name,x,y,a,b,z,parent,...(type==='pole'?poleSettings(direction,heading,tilt):{})};
+ return nameForPlacement({type,name,x,y,a,b,z,parent,...(type==='pole'?poleSettings(direction,heading,tilt):{})});
 }
 const quote=s=>/\s/.test(s)?'"'+s+'"':s;
 function format(o){
@@ -152,7 +179,7 @@ function validate(objects){
   if(names.has(o.name.toLowerCase()))fail('The name “'+o.name+'” is already in use.');
   names.set(o.name.toLowerCase(),o);
   if(![o.x,o.y,o.z,o.a,o.b].every(Number.isFinite)||!(o.a>0&&o.b>0))fail('Use finite positions and positive dimensions for '+o.name+'.');
-  if(!Number.isFinite(o.z+(o.type==='pole'?poleFrame(o).height:o.b)))fail('The top height of '+o.name+' exceeds the numeric range.');
+  if(!Number.isFinite(topZ(o)))fail('The top height of '+o.name+' exceeds the numeric range.');
   if(typeof o.parent!=='string'||(o.type==='section'&&(o.parent||o.z!==0)))fail('A section must sit on the base grid.');
   if(!inside(limits(o),[0,0,30,16]))fail(o.name+' extends outside the 30 × 16 m base.');
  }
@@ -202,7 +229,26 @@ function undoOrRedo(redo){
  if(!from.length)return;
  try{store(from[from.length-1]);to.push(items);items=from.pop();reset(tool);tell(redo?'Change restored.':'Change undone.')}catch(e){tell(e.message,true)}
 }
-function nextName(type){let i=1;while(items.some(o=>same(o.name,templates[type].prefix+String(i).padStart(2,'0'))))i++;return templates[type].prefix+String(i).padStart(2,'0')}
+function nextName(type){
+ const used=new Set(items.map(o=>o.name.toLowerCase())),prefix=templates[type].prefix;
+ for(let i=1;;i++){const name=prefix+String(i).padStart(2,'0');if(!used.has(name.toLowerCase()))return name}
+}
+function placementOptions(preferred){
+ const select=$('placementSource');
+ select.textContent='';
+ for(const o of items)select.add(new Option(o.name,o.name));
+ if(items.length)select.value=items.some(o=>o.name===preferred)?preferred:items[items.length-1].name;
+ $('placementTools').hidden=items.length===0||tool==='section';
+}
+let repeatStack=false;
+function placeFromSource(onTop){
+ const source=items.find(o=>o.name===$('placementSource').value);
+ if(!source)return;
+ for(const [key,value] of Object.entries(placement(source,onTop)))$(key).value=numberText(value);
+ if(source.type==='section')$('parent').value=source.name;
+ else $('parent').value=source.parent;
+ updateFromForm();repeatStack=onTop;
+}
 function parentOptions(selected=''){
  const sel=$('parent');sel.textContent='';sel.add(new Option('Base grid',''));
  items.filter(o=>o.type==='section').forEach(o=>sel.add(new Option(o.name,o.name)));
@@ -210,7 +256,7 @@ function parentOptions(selected=''){
  if(selected&&!p)sel.add(new Option(selected,selected));sel.value=p?p.name:selected;
 }
 function configure(type){
- tool=type;const t=templates[type];
+ tool=type;const t=templates[type];$('placementTools').hidden=!items.length||type==='section';
  for(const b of document.querySelectorAll('[data-tool]')){b.classList.toggle('active',b.dataset.tool===type);b.setAttribute('aria-pressed',String(b.dataset.tool===type))}
  $('dim1').textContent=t.fields[0];$('dim2').textContent=t.fields[1];$('anchor').textContent=t.anchor;
  $('parentLabel').hidden=type==='section';$('zLabel').hidden=type==='section';
@@ -221,7 +267,7 @@ function fieldsFrom(o){
  $('poleDirection').value=p.direction;$('poleHeading').value=p.heading;$('poleTilt').value=p.tilt;syncPoleFields();
  for(const k of ['name','x','y','a','b','z'])$(k).value=o[k];parentOptions(o.parent)}
 function reset(type,selected=''){
- editing=null;const t=templates[type];
+ repeatStack=false;editing=null;const t=templates[type];
  fieldsFrom({type,name:nextName(type),x:'',y:'',a:t.values[0],b:t.values[1],z:0,parent:type==='section'?'':selected});
  $('cmd').value='';draft=null;tell('');render();
 }
@@ -230,16 +276,16 @@ function formObject(){
  checkName(name);
  const direction=$('poleDirection').value;
  const orientation=tool==='pole'?poleSettings(direction,direction==='vertical'?0:numeric($('poleHeading').value,'plan heading'),direction==='diagonal'?numeric($('poleTilt').value,'rise angle'):undefined):{};
- return {...orientation,type:tool,name,x:numeric($('x').value,'X'),y:numeric($('y').value,'Y'),a:numeric($('a').value,templates[tool].fields[0]),b:numeric($('b').value,templates[tool].fields[1]),z:tool==='section'?0:numeric($('z').value,'base Z'),parent:tool==='section'?'':$('parent').value};
+ return nameForPlacement({...orientation,type:tool,name,x:numeric($('x').value,'X'),y:numeric($('y').value,'Y'),a:numeric($('a').value,templates[tool].fields[0]),b:numeric($('b').value,templates[tool].fields[1]),z:tool==='section'?0:numeric($('z').value,'base Z'),parent:tool==='section'?'':$('parent').value});
 }
 function updateFromForm(){
- draft=null;$('cmd').value='';
+ repeatStack=false;draft=null;$('cmd').value='';
  try{const o=formObject();$('cmd').value=format(o);proposed(o);draft=o;tell('Preview ready. Press Enter or use the build button.')}
  catch(e){tell(e.message,!!($('x').value&&$('y').value))}
  draw();
 }
 function updateFromCommand(){
- draft=null;
+ repeatStack=false;draft=null;
  try{const o=parse($('cmd').value);if(editing!==null&&items.find(v=>v.name===editing)?.type!==o.type)fail('Cancel the edit before switching tools.');fieldsFrom(o);proposed(o);draft=o;tell('Preview ready. Press Enter or use the build button.')}
  catch(e){tell(e.message,!!$('cmd').value)}
  draw();
@@ -248,7 +294,18 @@ function commit(){
  try{
   const o=$('cmd').value.trim()?parse($('cmd').value):formObject();
   if(editing!==null&&items.find(v=>v.name===editing)?.type!==o.type)fail('Cancel the edit before switching tools.');
-  const wasEdit=editing!==null;change(proposed(o));reset(o.type,o.parent);tell((wasEdit?'Updated ':'Added ')+o.name+'.');$('cmd').focus();
+  const wasEdit=editing!==null;
+  const stackNext=repeatStack||/^STACK\s/i.test($('cmd').value.trim());
+  change(proposed(o));
+  if(wasEdit){reset(o.type,o.parent);tell('Updated '+o.name+'.')}
+  else{
+   const next={...o,name:nextName(o.type),z:stackNext?topZ(o):o.z};
+   fieldsFrom(next);draft=null;repeatStack=false;
+   $('cmd').value=stackNext?'STACK '+quote(o.name):format(next);
+   render();$('placementSource').value=o.name;
+   tell('Added '+o.name+'. Press Enter to '+(stackNext?'stack '+next.name+' on top.':'add '+next.name+' at the same position.'));
+  }
+  $('cmd').focus();$('cmd').select();
  }catch(e){tell(e.message,true)}
 }
 function edit(o){editing=o.name;fieldsFrom(o);$('cmd').value=format(o);draft=o;tell('Editing '+o.name+'.');render();$('name').focus()}
@@ -260,6 +317,7 @@ function remove(o){
  }catch(e){tell(e.message,true)}
 }
 function list(){
+ placementOptions($('placementSource').value);
  const rows=$('rows');rows.textContent='';
  for(const o of items){
  const tr=document.createElement('tr');if(o.name===editing)tr.className='selected';
@@ -327,7 +385,7 @@ function drawIso(root,visible,preview){
  const depthOf=(x,y,z)=>-(sy*x+cy*y)*cp+z*sp;
  const corners=[[0,0],[30,0],[30,16],[0,16]], meshes=[];
  let z0=0,z1=0;
- for(const o of all){if(o.type==='section')continue;meshes.push([o,faces(o)]);z0=Math.min(z0,o.z);z1=Math.max(z1,o.z+(o.type==='pole'?poleFrame(o).height:o.b))}
+ for(const o of all){if(o.type==='section')continue;meshes.push([o,faces(o)]);z0=Math.min(z0,o.z);z1=Math.max(z1,topZ(o))}
  const target=raw(15,8,(z0+z1)/2);
  const xr=15*Math.abs(cy)+8*Math.abs(sy),yr=(15*Math.abs(sy)+8*Math.abs(cy))*Math.abs(sp)+(z1-z0)/2*cp;
  const scale=Math.min(410/Math.max(xr,1),214/Math.max(yr,1))*camera.zoom;
@@ -464,6 +522,7 @@ $('plan').onclick=()=>view('plan');$('iso').onclick=()=>view('iso');
 $('drawing').addEventListener('click',e=>{if(currentView!=='plan')return;const p=position(e);if(p){$('x').value=p[0];$('y').value=p[1];updateFromForm()}});
 $('drawing').addEventListener('pointermove',e=>{if(currentView!=='plan')return;const p=position(e);$('readout').textContent=p?'X '+p[0]+'   Y '+p[1]:'X —   Y —'});
 for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>reset(b.dataset.tool,b.dataset.tool==='section'?'':$('parent').value);
+$('sameXYZ').onclick=()=>placeFromSource(false);$('onTop').onclick=()=>placeFromSource(true);
 $('poleDirection').addEventListener('input',()=>{
  const preset=poleDefaults[$('poleDirection').value];$('poleHeading').value=preset.heading;$('poleTilt').value=preset.tilt;
  syncPoleFields();
