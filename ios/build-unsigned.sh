@@ -23,7 +23,7 @@ meta_app='build/device/Build/Products/Release-iphoneos/META.app'
 test -f "$meta_app/META"
 plutil -lint "$meta_app/Info.plist"
 file "$meta_app/META" | tee -a build/artifacts/BUILD_REPORT.txt
-xcrun lipo -verify_arch arm64 "$meta_app/META"
+xcrun lipo "$meta_app/META" -verify_arch arm64
 python3 - "$meta_app" <<'PY'
 from pathlib import Path
 import plistlib, sys
