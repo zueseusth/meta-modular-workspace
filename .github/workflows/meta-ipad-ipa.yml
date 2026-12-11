@@ -1,0 +1,44 @@
+name: Build META unsigned iPad IPA
+
+on:
+  push:
+    branches:
+      - 'codex/meta-ipad-ipa-*'
+    paths:
+      - 'ios/**'
+      - '.github/workflows/meta-ipad-ipa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipad:
+    name: Compile unsigned iPad app
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Build and validate device IPA
+        run: bash ios/build-unsigned.sh
+      - name: Check launch on an iPad simulator
+        id: simulator
+        continue-on-error: true
+        timeout-minutes: 8
+        run: bash ios/check-simulator.sh
+      - name: Record simulator outcome
+        if: always()
+        env:
+          META_SIMULATOR_OUTCOME: ${{ steps.simulator.outcome }}
+        run: |
+          mkdir -p build/artifacts
+          printf '\nWorkflow simulator step: %s\n' "$META_SIMULATOR_OUTCOME" >> build/artifacts/BUILD_REPORT.txt
+      - name: Upload unsigned IPA and verification report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: META-unsigned-ipad
+          path: build/artifacts/
+          retention-days: 1
+          if-no-files-found: error
