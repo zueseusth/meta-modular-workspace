@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Form studio · SPS / CO_IN</title>
+<style>
+:root{--ink:#252322;--quiet:#66615d;--line:#d9d5ce;--paper:#f7f6f2;--wine:#841e2c;--red:#b72537;--sans:Inter,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--sans)}button,input{font:inherit}button{color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.42}button:focus-visible,input:focus-visible{outline:3px solid #608ca7;outline-offset:3px}button:active:not(:disabled){transform:translateY(1px)}button svg{width:17px;height:17px;flex:none}svg{vertical-align:middle}button{touch-action:manipulation}
+.shell{max-width:1750px;margin:auto;padding:0 clamp(14px,3.7vw,66px) 25px}.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font:650 14px var(--mono);letter-spacing:.04em;white-space:nowrap}.brand svg{width:33px;height:33px}.brand .slash{color:#aea7a1}.tag{font:11px var(--mono);color:var(--quiet);display:flex;align-items:center;gap:8px}.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#788074}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(19px,3vh,38px) 0 22px}.head h1{margin:0;font-size:clamp(34px,4vw,59px);line-height:1.07;font-weight:570;letter-spacing:-.068em}.actions{display:flex;align-items:center;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:7px;font-size:13px;font-weight:600}.btn:hover:not(:disabled){border-color:#aaa29a;background:#f2f0eb}.btn.primary{background:var(--wine);color:#fff;border-color:var(--wine)}.btn.primary:hover:not(:disabled){background:#681927}.btn.primary:disabled{background:#726764;border-color:#726764}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(248px,285px);gap:18px;align-items:stretch}.board,.inspector{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}.board{display:flex;flex-direction:column;min-width:0}.board-head{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.tabs{display:flex;align-items:center;padding:3px;border:1px solid #dedad4;background:#f2f0eb;border-radius:8px}.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border:1px solid transparent;border-radius:5px;background:transparent;font-size:12px;font-weight:620;color:#645f59}.tabs button[aria-pressed=true]{background:#fff;border-color:#d8d3cc;color:#232120;box-shadow:0 1px 3px #47351b12}.board-code{font:11px var(--mono);letter-spacing:.02em;color:var(--quiet)}
+.viewport{position:relative;isolation:isolate;min-height:400px;height:clamp(410px,60vh,760px);background-color:#fbfaf7;background-image:radial-gradient(#d3cfc6 .8px,transparent .95px);background-size:17px 17px;overflow:hidden;touch-action:none;user-select:none}.viewport>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}#draw{z-index:2}#solid{z-index:1}.viewport[data-mode=draw]{cursor:crosshair}.viewport[data-mode=edit]{cursor:default}.viewport[data-mode=orbit],.viewport[data-mode=pan]{cursor:grab}.viewport.dragging[data-mode=orbit],.viewport.dragging[data-mode=pan]{cursor:grabbing}
+.corner{width:13px;height:13px;position:absolute;z-index:3;border:solid #bcb6ad;pointer-events:none}.tl{left:17px;top:17px;border-width:1px 0 0 1px}.tr{right:17px;top:17px;border-width:1px 1px 0 0}.bl{left:17px;bottom:17px;border-width:0 0 1px 1px}.br{right:17px;bottom:17px;border-width:0 1px 1px 0}
+.empty{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;text-align:center;padding:22px}.empty>svg{width:90px;height:61px;margin-bottom:12px;color:var(--wine)}.empty strong{font-size:23px;font-weight:560;letter-spacing:-.045em}.empty span{font-size:13px;color:var(--quiet);margin-top:5px}
+.board-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;min-height:55px;border-top:1px solid var(--line);flex-wrap:wrap}.tools,.zoom{display:flex;align-items:center;gap:3px}.tool,.icon,.fit{display:inline-flex;align-items:center;justify-content:center;height:33px;gap:6px;padding:0 9px;border-radius:5px;background:transparent;border:1px solid transparent;font-size:12px;font-weight:600}.tool:hover:not(:disabled),.icon:hover:not(:disabled),.fit:hover:not(:disabled){background:#f3f0ec}.tool[aria-pressed=true]{background:#f5e9e8;color:var(--wine)}.icon{width:30px;padding:0}.fit{font:11px var(--mono);padding:0 5px;min-width:45px}.zoom{border-left:1px solid #dedad4;padding-left:7px}
+.inspector{display:flex;flex-direction:column;background:#fdfcf9}.inspect-head{padding:18px 20px;border-bottom:1px solid var(--line);font-size:17px;font-weight:620;letter-spacing:-.03em}.section{padding:20px;border-bottom:1px solid #e3dfd8}.section:last-child{border:0}.section h2{font-size:13px;margin:0;font-weight:650}.sec-head,.metric{display:flex;align-items:center;justify-content:space-between;gap:12px}.readout{font:12px var(--mono);border:1px solid #e0dcd5;border-radius:5px;padding:3px 7px;background:#fff}.range{width:100%;accent-color:var(--wine);margin:15px 0 4px;cursor:pointer}.range-labels{display:flex;justify-content:space-between;color:var(--quiet);font:10px var(--mono)}.material{margin-top:22px}.swatch{height:18px;width:18px;background:radial-gradient(ellipse at 35% 25%,#ffb0a9 0%,#e7585c 13%,#ad162c 42%,#591323 78%,#9c2635 100%);border-radius:50%;border:1px solid #0001}.material-value{font-size:12px;display:flex;align-items:center;gap:7px;color:#534c48}
+.preview{width:100%;margin:13px 0 0;padding:0;display:block;border:1px solid #ded9d0;border-radius:7px;background:#f5f2eb;overflow:hidden;text-align:left}.preview:hover{border-color:#af988d}.preview img{padding:15px 11px;display:block;width:100%;height:83px;object-fit:contain}.preview-text{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#fff;border-top:1px solid #ded9d0;font-size:12px;font-weight:600}.preview-text svg{width:14px;height:14px}.properties{margin-top:10px}.metric{font-size:12px;margin:8px 0 0;color:var(--quiet)}.metric output{color:var(--ink);font:11px var(--mono)}.cmd{margin:14px 0 0;padding:0;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:transparent;border:0;color:var(--wine)}.cmd svg{width:14px;height:14px}.feedback{border-top:1px solid var(--line);padding:9px 15px;background:#faf9f6;color:var(--quiet);font-size:12px;min-height:42px}.feedback.error{color:#9e1a27;font-weight:600}
+[hidden]{display:none!important}@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr) 227px;gap:11px}.section{padding:15px}.inspect-head{padding:16px}.tool{padding:0 6px}.board-code{display:none}.shell{padding:0 14px 14px}}@media(max-width:680px){.top{min-height:49px}.brand svg{width:26px;height:26px}.brand{font-size:12px;gap:7px}.tag{font-size:10px}.head{padding:16px 0}.head h1{font-size:34px}.btn{padding:0 9px;min-height:36px;font-size:12px}.workspace{display:flex;flex-direction:column;gap:12px}.viewport{height:clamp(290px,50svh,540px);min-height:290px}.board-head{padding:8px 10px}.board-foot{padding:6px 7px;min-height:45px}.inspector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inspect-head{grid-column:1/-1;padding:10px 14px;font-size:15px}.section{padding:12px 13px}.reference{border-left:1px solid var(--line)}.preview{margin-top:7px}.preview img{height:52px;padding:6px}.preview-text{padding:5px 8px}.geometry{grid-column:1/-1}.properties{display:flex;gap:25px;margin:4px 0}.metric{gap:7px}.material{margin-top:10px}.feedback{padding:7px 11px;min-height:34px}.empty strong{font-size:20px}}@media(max-width:380px){.shell{padding:0 9px 10px}.head h1{font-size:28px}.actions{gap:5px}.btn svg{width:14px}.toolbar-text{display:none}}
+
+.embedded.redline{color-scheme:dark;--paper:#0a0b0e;--ink:#f0e8e8;--quiet:#b7a2a7;--line:#51343c;--wine:#ff7887}
+.embedded.redline :is(.board,.inspector,.preview-text,.btn,.readout,.tabs button[aria-pressed=true]){background:#18151a;color:var(--ink);border-color:var(--line)}
+.embedded.redline :is(.tabs,.preview,.feedback,.board-foot,.board-head){background:#111318;border-color:var(--line)}
+.embedded.redline .viewport{background-color:#18171c;background-image:radial-gradient(#4f3a43 .8px,transparent 1px)}
+.embedded.redline :is(.section,.inspect-head,.reference,.zoom){border-color:var(--line)}
+.embedded.redline :is(.tabs button,.material-value){color:var(--quiet)}
+.embedded.redline :is(.tool[aria-pressed=true],button:hover:not(:disabled)){background:#342129;color:#ffc9cf}
+.embedded.redline .btn.primary{background:#a53243;color:white}
+.embedded.redline .corner{border-color:#795260}
+.embedded.redline .save-issue{background:#38191f;color:#ffd4d9;border-color:#84424e}
+.embedded .top,.embedded .head{display:none}
+.embedded .shell{height:100vh;height:100dvh;max-width:none;padding:8px;display:flex;flex-direction:column;gap:6px}
+.embedded .workspace{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);gap:8px}
+.embedded .viewport{flex:1;min-height:140px;height:auto}
+.embedded .board-head{gap:8px;flex-wrap:wrap;padding:7px 9px}
+.embedded .board-head>.tools{margin-left:auto}
+.embedded .board-head .actions{gap:5px}
+.embedded .actions .btn{min-height:32px;padding:0 9px;font-size:12px}
+.embedded .board-code{display:none}
+.embedded .inspector{overflow:auto}
+.embedded .section{padding:13px}
+.embedded .inspect-head{padding:12px 13px}
+.embedded .preview img{height:60px;padding:7px}
+.embedded .feedback{min-height:31px;padding:7px 10px}
+.save-issue{padding:6px 10px;border:1px solid #d79da2;border-radius:7px;background:#fff1f1;color:#871d31;display:flex;gap:9px;align-items:center;justify-content:space-between;font-size:12px}
+.save-issue button{min-height:28px;white-space:nowrap}
+@media(max-width:680px){
+  .embedded .shell{height:auto;min-height:100vh;min-height:100dvh;padding:5px}
+  .embedded .workspace{display:flex;flex-direction:column}
+  .embedded .viewport{height:clamp(205px,calc(100svh - 345px),570px);flex:none;min-height:205px}
+  .embedded .board-head>.tools{margin-left:0}
+  .embedded .board-head>.actions{margin-left:auto}
+  .embedded .section{padding:9px 11px}
+  .embedded .inspect-head{display:none}
+  .embedded .geometry{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+  .embedded .geometry h2{display:none}
+  .embedded .geometry .properties,.embedded .geometry .metric,.embedded .geometry .cmd{margin:0}
+  .embedded .geometry .properties{flex-wrap:wrap;gap:6px 12px}
+}
+@media(max-width:465px){
+  .embedded .board-head{gap:3px;padding:5px}
+  .embedded .board-head .tabs button{padding:4px 5px}
+  .embedded .board-head .tabs svg,.embedded .actions svg{display:none}
+  .embedded .actions .btn{padding:0 6px}
+}
+</style></head>
+<body><div class="shell">
+<header class="top"><div class="brand"><svg role="presentation" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#822332"/><path d="m6 15 11-6 11 6-11 6z M6 19l11 6 11-6 M6 22.5l11 6 11-6" stroke="#fff3e7" stroke-width="1.45" stroke-linejoin="round"/></svg><span>SPS</span><span class="slash">/</span><span>CO_IN</span></div><span class="tag">Offline workspace</span></header>
+<div class="head"><h1>Form studio</h1><div class="actions"><button class="btn" id="new" title="Start another outline" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New outline</button><button class="btn primary" id="export" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export GLB</button></div></div>
+<div id="save-issue" class="save-issue" role="alert" hidden><span id="save-error"></span><button id="retry-save" class="btn" type="button">Retry save</button></div>
+<main class="workspace"><section class="board" aria-label="Drawing and 3D viewport"><div class="board-head"><div class="tabs" role="group" aria-label="View"><button id="outline-tab" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2 6 6 2 10 3 7 1 9-6 6-12-2-5-8-4-10 1-2 4-8 3-6 8Z"/></svg>Outline</button><button id="solid-tab" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5m-9 5v10"/></svg>3D form</button></div><div class="tools"><button class="icon" id="undo" aria-label="Undo last change" title="Undo last change (Ctrl or ⌘ Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h9a6 6 0 0 1 0 12 M9 5l-5 5 5 5"/></svg></button><span class="board-code" id="plane">XY plane</span></div></div>
+<div id="viewport" class="viewport" data-mode="draw" aria-label="Drawing surface"><canvas id="solid" aria-label="3D form"></canvas><canvas id="draw" aria-label="Freehand outline"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="empty" id="empty"><svg viewBox="0 0 105 65" fill="none" aria-hidden="true"><path d="M8 43c7 15 28 10 40-7 8-12 21-19 39-17" stroke="#9c7b7a" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="4 5"/><circle cx="8" cy="43" r="3" fill="#fff9ed" stroke="#9c7b7a"/><path d="m77 10 18 12-8 2-3 8z" fill="#922635" stroke="#72202c" stroke-width="1.4" stroke-linejoin="round"/></svg><strong>Draw an outline</strong><span>Drag on the canvas. Release to fill it in 3D.</span></div></div>
+<div class="board-foot"><div class="tools" role="group" aria-label="Canvas tool"><button id="draw-tool" class="tool" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12 4 4L8 20l-5 1z M14 6l4 4"/></svg>Draw</button><button id="edit-tool" class="tool" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 17 4-11 10 4-6 10Z M3 15h4v4H3z M7 4h4v4H7z M17 8h4v4h-4z"/></svg>Edit points</button><button id="orbit-tool" class="tool" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 5-24 1 1-18 0 9 5-24 1 1 18 0 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Orbit</button><button id="pan-tool" class="tool" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>Move</button></div><div id="zoom-tools" class="zoom" hidden><button class="icon" id="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button class="fit" id="reset" title="Reset position, rotation and zoom">100%</button><button class="icon" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div><div class="feedback" id="feedback" role="status" aria-live="polite">Ready for mouse, pen or touch.</div></section>
+<aside class="inspector" aria-label="Form settings"><div class="inspect-head">Form settings</div>
+<section class="section"><div class="sec-head"><h2><label for="depth">Thickness</label></h2><output class="readout" id="depth-val" for="depth">12%</output></div><input id="depth" type="range" class="range" min="2" max="40" step="1" value="12" aria-description="Total thickness as a percentage of the longest outline dimension"><div class="range-labels"><span>Thin</span><span>Full</span></div><div class="sec-head material"><h2>Finish</h2><span class="material-value"><span class="swatch"></span>Red lacquer</span></div></section>
+<section class="section reference"><h2>Reference shape</h2><button class="preview" id="load-ref" title="Turn the supplied silhouette into an editable 3D form"><img src="data:image/webp;base64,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" alt="Red curved silhouette with two tapered ends"><span class="preview-text">Load reference <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></section>
+<section class="section geometry"><h2>Geometry</h2><div class="properties"><div class="metric">Outline points <output id="points">0</output></div><div class="metric">Triangles <output id="tris">0</output></div></div><button class="cmd" id="commands" title="Export a script for a fresh CO_IN session. Its first command is CLEAR." disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CO_IN commands</button></section></aside></main>
+</div>
+<script>// Inflate a single simple contour. Coordinates enter in drawing space (Y down).
+// The mesh is centered with its longest planar span equal to approximately two.
+// depthFraction is total thickness / longest planar span.
+const FormGeometry = (() => {
+  'use strict';
+  let previous = null;
+
+  function prepareContour(input) {
+    if (!Array.isArray(input) || input.length < 3) {
+      throw new Error('Draw a closed outline with at least three different points.');
+    }
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of input) {
+      if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+        throw new Error('The outline contains an invalid coordinate.');
+      }
+      x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x);
+      y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+    }
+    const span = Math.max(x1 - x0, y1 - y0);
+    if (!(span > 0)) throw new Error('Drag to enclose an area.');
+    const scale = 2 / span;
+    const centerX = (x0 + x1) / 2, centerY = (y0 + y1) / 2;
+    const points = [];
+    const sampleStep = 0.002;
+    for (const p of input) {
+      const x = (p.x - centerX) * scale, y = (centerY - p.y) * scale;
+      const last = points[points.length - 1];
+      if (!last || Math.hypot(x - last.x, y - last.y) > sampleStep) points.push({x, y});
+    }
+    // Discard redundant endpoint samples when a stroke finishes at its start.
+    while (points.length > 2 &&
+           Math.hypot(points[0].x - points.at(-1).x, points[0].y - points.at(-1).y) < 0.006) {
+      points.pop();
+    }
+    if (points.length < 3) throw new Error('Drag to enclose an area.');
+    const cross = (a, b, p) => (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+    let area2 = 0;
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i], b = points[(i + 1) % points.length];
+      area2 += a.x * b.y - b.x * a.y;
+      for (let j = i + 2; j < points.length; j++) {
+        if (i === 0 && j === points.length - 1) continue;
+        const c = points[j], d = points[(j + 1) % points.length];
+        if (Math.max(a.x, b.x) < Math.min(c.x, d.x) || Math.max(c.x, d.x) < Math.min(a.x, b.x) ||
+            Math.max(a.y, b.y) < Math.min(c.y, d.y) || Math.max(c.y, d.y) < Math.min(a.y, b.y)) continue;
+        if (cross(a,b,c) * cross(a,b,d) <= 0 && cross(c,d,a) * cross(c,d,b) <= 0) {
+          throw new Error('The outline crosses itself. Draw one loop without crossing the line.');
+        }
+      }
+    }
+    if (Math.abs(area2) < 0.0004) throw new Error('The outline is too narrow. Enclose a wider area.');
+    return {points, width:(x1 - x0) * scale, height:(y1 - y0) * scale};
+  }
+
+  function sampleContour(contour, resolution) {
+    const {width, height, points} = contour;
+    const step = 2 / resolution;
+    // A fractional grid offset avoids coincident edges on rectilinear input.
+    const ox = -width / 2 - step * 2.371, oy = -height / 2 - step * 2.613;
+    const cols = Math.ceil(width / step) + 6, rows = Math.ceil(height / step) + 6;
+    const count = cols * rows, inside = new Uint8Array(count);
+    const distances = new Float32Array(count).fill(4 * step * step);
+    const crossings = Array.from({length:rows}, () => []);
+    for (let n = 0; n < points.length; n++) {
+      const a = points[n], b = points[(n+1) % points.length];
+      const dx = b.x - a.x, dy = b.y - a.y, length2 = dx * dx + dy * dy;
+      // Build scan-line crossings and the exact narrow distance band used at the rim.
+      const first = Math.ceil((Math.min(a.y, b.y) - oy) / step);
+      const end = Math.ceil((Math.max(a.y, b.y) - oy) / step);
+      for (let j = first; j < end; j++) crossings[j].push(a.x + (oy + j * step - a.y) * dx / dy);
+      const ix0 = Math.max(0, Math.floor((Math.min(a.x, b.x) - ox) / step) - 2);
+      const ix1 = Math.min(cols-1, Math.ceil((Math.max(a.x, b.x) - ox) / step) + 2);
+      for (let j = Math.max(0,first-3); j <= Math.min(rows-1,end+2); j++) {
+        const py = oy + j * step - a.y;
+        for (let i = ix0; i <= ix1; i++) {
+          const px = ox + i * step - a.x;
+          const t = Math.max(0, Math.min(1,(px*dx+py*dy)/length2));
+          const ex = px - t*dx, ey = py - t*dy;
+          const id = j*cols+i;
+          distances[id] = Math.min(distances[id], ex*ex+ey*ey);
+        }
+      }
+    }
+    const active = [];
+    for (let j = 0; j < rows; j++) {
+      const xs = crossings[j].sort((a,b) => a-b);
+      for (let k = 0; k+1 < xs.length; k+=2) {
+        const start = Math.ceil((xs[k] - ox) / step);
+        const stop = Math.ceil((xs[k+1] - ox) / step);
+        for (let i = start; i < stop; i++) {
+          const id = j*cols+i;
+          inside[id] = 1;
+          active.push(id);
+        }
+      }
+    }
+    for (let i=0; i<count; i++) distances[i] = Math.sqrt(distances[i]);
+    return {step, ox, oy, cols, rows, count, inside, distances, active};
+  }
+
+  function rimFraction(grid, a, b) {
+    const da = grid.distances[a], db = grid.distances[b];
+    return Math.max(0.001, Math.min(0.999, da / Math.max(da+db, 1e-15)));
+  }
+
+  // The torsion function is zero on the rim and smoothly rounds out wider
+  // regions. Its square root approaches the seam with a vertical tangent.
+  function inflateHeights(grid) {
+    const {count, cols, rows, inside, active} = grid;
+    const h = new Float32Array(count), coeff = new Float32Array(count*5);
+    for (const id of active) {
+      const l = inside[id-1] ? 1 : rimFraction(grid,id,id-1);
+      const r = inside[id+1] ? 1 : rimFraction(grid,id,id+1);
+      const d = inside[id-cols] ? 1 : rimFraction(grid,id,id-cols);
+      const u = inside[id+cols] ? 1 : rimFraction(grid,id,id+cols);
+      const wl = 2/(l*(l+r)), wr = 2/(r*(l+r));
+      const wd = 2/(d*(d+u)), wu = 2/(u*(d+u));
+      const inv = 1 / (wl + wr + wd + wu), k = 5*id;
+      coeff[k] = inv;
+      coeff[k+1] = wl*inv; coeff[k+2] = wr*inv;
+      coeff[k+3] = wd*inv; coeff[k+4] = wu*inv;
+    }
+    const minSpan = Math.max(4,Math.min(cols,rows)-5);
+    const relax = Math.min(1.96, 2/(1+Math.sin(Math.PI/minSpan)));
+    let maxHeight = 0;
+    for (let iteration=0; iteration < Math.ceil(minSpan*1.8); iteration++) {
+      let change = 0;
+      maxHeight = 0;
+      for (const id of active) {
+        const k = 5*id, old = h[id];
+        const target = coeff[k] + coeff[k+1]*h[id-1] + coeff[k+2]*h[id+1] +
+                       coeff[k+3]*h[id-cols] + coeff[k+4]*h[id+cols];
+        const next = old + relax*(target-old);
+        h[id] = next;
+        maxHeight = Math.max(maxHeight,next);
+        change = Math.max(change,Math.abs(next-old));
+      }
+      if (iteration > 10 && change < Math.max(1,maxHeight)*0.00004) break;
+    }
+    for (const id of active) h[id] = Math.sqrt(Math.max(0,h[id]/maxHeight));
+    return h;
+  }
+
+  function triangulate(grid, heights) {
+    const {inside, cols, rows, count, step, ox, oy} = grid;
+    const positions = [], indices = [], back = [];
+    const gridVertices = new Int32Array(count).fill(-1), cuts = new Map(), seamEdges = [];
+    function interior(id) {
+      if (gridVertices[id] >= 0) return gridVertices[id];
+      const x = ox + step*(id%cols), y = oy + step*Math.floor(id/cols);
+      const v = positions.length/3;
+      positions.push(x,y,heights[id],x,y,-heights[id]);
+      back[v] = v+1;
+      gridVertices[id] = v;
+      return v;
+    }
+    function rim(a,b) {
+      const key = Math.max(a,b)*count+Math.min(a,b);
+      const existing = cuts.get(key);
+      if (existing !== undefined) return existing;
+      const t = rimFraction(grid,a,b), v = positions.length/3;
+      const ax = a%cols, ay = Math.floor(a/cols);
+      const bx = b%cols, by = Math.floor(b/cols);
+      positions.push(ox+step*(ax+t*(bx-ax)),oy+step*(ay+t*(by-ay)),0);
+      back[v] = v;
+      cuts.set(key,v);
+      return v;
+    }
+    function pair(a,b,c) {
+      indices.push(a,b,c,back[c],back[b],back[a]);
+    }
+    function partial(a,b,c,loneInside) {
+      const x = rim(a,b), y = rim(a,c);
+      seamEdges.push([x,y]);
+      if (loneInside) pair(interior(a),x,y);
+      else {
+        const vb = interior(b), vc = interior(c);
+        pair(x,vb,vc);
+        pair(x,vc,y);
+      }
+    }
+    function clip(a,b,c) {
+      const n = inside[a]+inside[b]+inside[c];
+      if (n === 0) return;
+      if (n === 3) { pair(interior(a),interior(b),interior(c)); return; }
+      const lone = n === 1 ? 1 : 0;
+      if (inside[a] === lone) partial(a,b,c,lone);
+      else if (inside[b] === lone) partial(b,c,a,lone);
+      else partial(c,a,b,lone);
+    }
+    for (let j=0; j<rows-1; j++) for (let i=0; i<cols-1; i++) {
+      const a=j*cols+i, b=a+1, d=a+cols, c=d+1;
+      if ((i+j)%2===0) { clip(a,b,c); clip(a,c,d); }
+      else { clip(a,b,d); clip(b,c,d); }
+    }
+    // If a very thin connection disappeared on the grid, retry more finely.
+    const adjacency = new Map();
+    for (const [a,b] of seamEdges) {
+      if (!adjacency.has(a)) adjacency.set(a,[]);
+      if (!adjacency.has(b)) adjacency.set(b,[]);
+      adjacency.get(a).push(b);
+      adjacency.get(b).push(a);
+    }
+    if (!adjacency.size) return null;
+    const start = adjacency.keys().next().value;
+    let current=start, prev=-1, visited=0;
+    do {
+      const next=adjacency.get(current);
+      if (!next || next.length!==2 || visited>=adjacency.size) return null;
+      const successor=next[0]===prev?next[1]:next[0];
+      prev=current; current=successor; visited++;
+    } while (current!==start);
+    if (visited!==adjacency.size) return null;
+    const xyz = new Float32Array(positions), normals = new Float32Array(xyz.length);
+    for (let i=0; i<indices.length; i+=3) {
+      const a=3*indices[i],b=3*indices[i+1],c=3*indices[i+2];
+      const ux=xyz[b]-xyz[a],uy=xyz[b+1]-xyz[a+1],uz=xyz[b+2]-xyz[a+2];
+      const vx=xyz[c]-xyz[a],vy=xyz[c+1]-xyz[a+1],vz=xyz[c+2]-xyz[a+2];
+      const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+      for (const k of [a,b,c]) {normals[k]+=nx; normals[k+1]+=ny; normals[k+2]+=nz;}
+    }
+    return {positions:xyz, normals, indices:new Uint32Array(indices)};
+  }
+
+  function build(points, depthFraction=0.15) {
+    if (!Number.isFinite(depthFraction) || depthFraction <= 0) throw new Error('Choose a positive depth.');
+    const same = previous && Array.isArray(points) && points.length===previous.points.length &&
+      points.every((p,i)=>p && p.x===previous.points[i].x && p.y===previous.points[i].y);
+    if (!same) {
+      const contour = prepareContour(points);
+      let mesh = null;
+      // Long silhouettes need more samples along their narrow ridges.
+      const aspect = Math.min(contour.width, contour.height) / 2;
+      const initial = aspect < 0.48 ? 144 : 96;
+      for (const resolution of [initial, 192, 288]) {
+        const grid = sampleContour(contour,resolution);
+        if (!grid.active.length) continue;
+        mesh = triangulate(grid,inflateHeights(grid));
+        if (mesh) break;
+      }
+      if (!mesh) throw new Error('Widen the thinnest part of the outline and try again.');
+      previous = {points:points.map(p=>({x:p.x,y:p.y})),mesh};
+    }
+    const base = previous.mesh, positions = base.positions.slice(), normals = base.normals.slice();
+    for (let i=0; i<positions.length; i+=3) {
+      positions[i+2] *= depthFraction;
+      const nx=normals[i], ny=normals[i+1], nz=normals[i+2]/depthFraction;
+      const length=Math.hypot(nx,ny,nz) || 1;
+      normals[i]=nx/length; normals[i+1]=ny/length; normals[i+2]=nz/length;
+    }
+    return {positions,normals,indices:base.indices};
+  }
+  return {build};
+})();
+globalThis.FormGeometry = FormGeometry;
+</script><script>/* Offline 3D preview and binary glTF export. Model coordinates are Y-up, Z-forward. */
+(() => {
+  'use strict';
+
+  const textureSize = 256;
+  let lacquer;
+
+  function unit(x, y, z) {
+    const d = Math.hypot(x, y, z);
+    return [x / d, y / d, z / d];
+  }
+
+  // Sample a studio lighting rig on the normal sphere. Both preview paths use
+  // this same material so the software renderer retains the sculptural highlights.
+  function lacquerTexture() {
+    if (lacquer) return lacquer;
+    const light = unit(-0.48, 0.76, 0.64);
+    const softbox = unit(-0.33, 0.70, 0.63);
+    const strip = unit(0.74, 0.21, 0.61);
+    const data = new Uint8Array(textureSize * textureSize * 4);
+    for (let y = 0; y < textureSize; y++) {
+      for (let x = 0; x < textureSize; x++) {
+        let nx = 2 * (x + 0.5) / textureSize - 1;
+        let ny = 2 * (y + 0.5) / textureSize - 1;
+        const nz = 1 - Math.abs(nx) - Math.abs(ny);
+        if (nz < 0) {
+          const oldX = nx;
+          nx = (1 - Math.abs(ny)) * Math.sign(oldX);
+          ny = (1 - Math.abs(oldX)) * Math.sign(ny);
+        }
+        const n = unit(nx, ny, nz);
+        const dot = (v, w) => v[0] * w[0] + v[1] * w[1] + v[2] * w[2];
+        const viewZ = Math.max(0, n[2]);
+        const reflection = [2 * n[0] * n[2], 2 * n[1] * n[2], 2 * n[2] * n[2] - 1];
+        const diffuse = Math.max(0, dot(n, light));
+        const bounce = Math.max(0, 0.5 - 0.48 * n[1] + 0.15 * n[0]);
+        const rim = Math.pow(1 - viewZ, 3.1);
+        const keySpec = Math.max(0, dot(reflection, softbox));
+        const fillSpec = Math.max(0, dot(reflection, strip));
+        const broad = Math.pow(keySpec, 5);
+        const gloss = Math.pow(keySpec, 44) * 0.56 + Math.pow(fillSpec, 78) * 0.23;
+        const i = (y * textureSize + x) * 4;
+        data[i] = Math.min(255, 96 + 107 * diffuse + 16 * bounce + 40 * broad + 72 * gloss + 45 * rim);
+        data[i + 1] = Math.min(255, 6 + 11 * diffuse + 5 * bounce + 24 * broad + 179 * gloss + 22 * rim);
+        data[i + 2] = Math.min(255, 20 + 12 * diffuse + 9 * bounce + 22 * broad + 157 * gloss + 21 * rim);
+        data[i + 3] = 255;
+      }
+    }
+    lacquer = data;
+    return data;
+  }
+
+  const vertexCode = `
+    attribute vec3 aPosition;
+    attribute vec3 aNormal;
+    uniform mat3 uRotation;
+    uniform vec3 uCenter;
+    uniform vec3 uScale;
+    uniform vec2 uPan;
+    varying vec3 vNormal;
+    void main() {
+      vec3 p = uRotation * (aPosition - uCenter);
+      gl_Position = vec4(p * uScale + vec3(uPan, 0.0), 1.0);
+      vNormal = uRotation * aNormal;
+    }`;
+  const fragmentCode = `
+    precision mediump float;
+    uniform sampler2D uLacquer;
+    varying vec3 vNormal;
+    void main() {
+      vec3 n = normalize(vNormal);
+      vec2 uv = n.xy / max(0.0001, abs(n.x) + abs(n.y) + abs(n.z));
+      if (n.z < 0.0) {
+        uv = (1.0 - abs(uv.yx)) * (step(vec2(0.0), uv) * 2.0 - 1.0);
+      }
+      gl_FragColor = texture2D(uLacquer, uv * 0.5 + 0.5);
+    }`;
+
+  function createProgram(gl) {
+    const program = gl.createProgram();
+    for (const [kind, code] of [[gl.VERTEX_SHADER, vertexCode], [gl.FRAGMENT_SHADER, fragmentCode]]) {
+      const shader = gl.createShader(kind);
+      gl.shaderSource(shader, code);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    return program;
+  }
+
+  function bounds(positions) {
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < positions.length; i++) {
+      const axis = i % 3;
+      min[axis] = Math.min(min[axis], positions[i]);
+      max[axis] = Math.max(max[axis], positions[i]);
+    }
+    return {min, max};
+  }
+
+  function geometryArrays(mesh) {
+    const positions = mesh.positions instanceof Float32Array ? mesh.positions : new Float32Array(mesh.positions);
+    const normals = mesh.normals instanceof Float32Array ? mesh.normals : new Float32Array(mesh.normals);
+    if (!positions.length || positions.length % 3 || normals.length !== positions.length || !mesh.indices.length || mesh.indices.length % 3) {
+      throw new Error('The form needs vertices, matching normals and triangle indices.');
+    }
+    const Index = positions.length / 3 <= 65535 ? Uint16Array : Uint32Array;
+    const indices = mesh.indices instanceof Index ? mesh.indices : new Index(mesh.indices);
+    return {positions, normals, indices};
+  }
+
+  function rotation(yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    // WebGL column-major storage, yaw about Y then pitch about X.
+    return new Float32Array([cy, sy * sp, -sy * cp, 0, cp, sp, sy, -cy * sp, cy * cp]);
+  }
+
+  class FormView {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.yaw = 0;
+      this.pitch = 0;
+      this.zoom = 1;
+      this.panX = 0;
+      this.panY = 0;
+      this.mesh = null;
+      const options = {alpha: true, antialias: true, premultipliedAlpha: false, depth: true};
+      try { this.gl = canvas.getContext('webgl', options); } catch (_) { this.gl = null; }
+      if (this.gl) {
+        this.initGL();
+        canvas.addEventListener('webglcontextlost', event => event.preventDefault());
+        canvas.addEventListener('webglcontextrestored', () => {
+          this.initGL();
+          if (this.mesh) this.upload();
+          this.draw();
+        });
+      } else {
+        this.ctx = canvas.getContext('2d');
+      }
+      this.resize();
+    }
+
+    initGL() {
+      const gl = this.gl;
+      this.program = createProgram(gl);
+      gl.useProgram(this.program);
+      this.positionAttribute = gl.getAttribLocation(this.program, 'aPosition');
+      this.normalAttribute = gl.getAttribLocation(this.program, 'aNormal');
+      this.rotationUniform = gl.getUniformLocation(this.program, 'uRotation');
+      this.centerUniform = gl.getUniformLocation(this.program, 'uCenter');
+      this.scaleUniform = gl.getUniformLocation(this.program, 'uScale');
+      this.panUniform = gl.getUniformLocation(this.program, 'uPan');
+      this.vertexBuffer = gl.createBuffer();
+      this.normalBuffer = gl.createBuffer();
+      this.indexBuffer = gl.createBuffer();
+      this.wideIndices = !!gl.getExtension('OES_element_index_uint');
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, textureSize, textureSize, 0, gl.RGBA, gl.UNSIGNED_BYTE, lacquerTexture());
+      for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+      for (const filter of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, filter, gl.LINEAR);
+      gl.uniform1i(gl.getUniformLocation(this.program, 'uLacquer'), 0);
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0, 0, 0, 0);
+    }
+
+    setMesh(mesh) {
+      if (!mesh) return this.clear();
+      this.mesh = geometryArrays(mesh);
+      const {min, max} = bounds(this.mesh.positions);
+      this.center = min.map((value, i) => (value + max[i]) / 2);
+      this.extent = min.map((value, i) => Math.max((max[i] - value) / 2, 1e-6));
+      if (this.gl && !this.gl.isContextLost()) this.upload();
+      this.draw();
+    }
+
+    upload() {
+      const gl = this.gl;
+      let {positions, normals, indices} = this.mesh;
+      this.useElements = indices.BYTES_PER_ELEMENT === 2 || this.wideIndices;
+      if (!this.useElements) {
+        const p = new Float32Array(indices.length * 3), n = new Float32Array(p.length);
+        for (let i = 0; i < indices.length; i++) {
+          for (let j = 0; j < 3; j++) {
+            p[i * 3 + j] = positions[indices[i] * 3 + j];
+            n[i * 3 + j] = normals[indices[i] * 3 + j];
+          }
+        }
+        positions = p;
+        normals = n;
+      } else {
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.indexBuffer);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+        this.indexType = indices.BYTES_PER_ELEMENT === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT;
+      }
+      for (const [buf, attr, data] of [[this.vertexBuffer, this.positionAttribute, positions], [this.normalBuffer, this.normalAttribute, normals]]) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(attr);
+        gl.vertexAttribPointer(attr, 3, gl.FLOAT, false, 0, 0);
+      }
+    }
+
+    setRotation(yaw, pitch) {
+      this.yaw = yaw;
+      this.pitch = pitch;
+      this.draw();
+    }
+
+    setPan(x, y) {
+      this.panX = Number(x) || 0;
+      this.panY = Number(y) || 0;
+      this.draw();
+    }
+
+    setZoom(factor) {
+      this.zoom = Math.max(0.02, Math.min(30, Number(factor) || 1));
+      this.draw();
+    }
+
+    clear() {
+      this.mesh = null;
+      this.draw();
+    }
+
+    resize() {
+      const canvas = this.canvas;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      const pixelRatio = this.gl
+        ? Math.min(globalThis.devicePixelRatio || 1, 2, 4096 / Math.max(w, h))
+        : Math.min(globalThis.devicePixelRatio || 1, 1.5, Math.sqrt(560000 / (w * h)));
+      const width = Math.max(1, Math.round(w * pixelRatio));
+      const height = Math.max(1, Math.round(h * pixelRatio));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      this.draw();
+    }
+
+    draw() {
+      const gl = this.gl, width = this.canvas.width, height = this.canvas.height;
+      if (gl) {
+        if (gl.isContextLost()) return;
+        gl.viewport(0, 0, width, height);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      } else if (this.ctx && !this.mesh) {
+        this.ctx.clearRect(0, 0, width, height);
+      }
+      if (!this.mesh || !width || !height) return;
+      const m = rotation(this.yaw, this.pitch), e = this.extent;
+      const projectedExtent = i => Math.abs(m[i]) * e[0] + Math.abs(m[3 + i]) * e[1] + Math.abs(m[6 + i]) * e[2];
+      const sx = Math.max(e[0], projectedExtent(0)), sy = Math.max(e[1], projectedExtent(1));
+      const px = Math.min(width / (2 * sx), height / (2 * sy)) * 0.85 * this.zoom;
+      if (gl) {
+        gl.uniform3fv(this.centerUniform, this.center);
+        gl.uniform2f(this.panUniform, 2 * this.panX / (this.canvas.clientWidth || width), -2 * this.panY / (this.canvas.clientHeight || height));
+        gl.uniform3f(this.scaleUniform, 2 * px / width, 2 * px / height, -0.88 / Math.max(projectedExtent(2), 1e-6));
+        gl.uniformMatrix3fv(this.rotationUniform, false, m);
+        if (this.useElements) gl.drawElements(gl.TRIANGLES, this.mesh.indices.length, this.indexType, 0);
+        else gl.drawArrays(gl.TRIANGLES, 0, this.mesh.indices.length);
+      } else if (this.ctx) {
+        this.drawSoftware(m, px, width, height);
+      }
+    }
+
+    drawSoftware(m, scale, width, height) {
+      const {positions, normals, indices} = this.mesh;
+      const p = new Float32Array(positions.length), n = new Float32Array(normals.length);
+      const centerX = width * (0.5 + this.panX / (this.canvas.clientWidth || width));
+      const centerY = height * (0.5 + this.panY / (this.canvas.clientHeight || height));
+      for (let i = 0; i < p.length; i += 3) {
+        const x = positions[i] - this.center[0], y = positions[i + 1] - this.center[1], z = positions[i + 2] - this.center[2];
+        p[i] = centerX + scale * (x * m[0] + y * m[3] + z * m[6]);
+        p[i + 1] = centerY - scale * (x * m[1] + y * m[4] + z * m[7]);
+        p[i + 2] = x * m[2] + y * m[5] + z * m[8];
+        for (let j = 0; j < 3; j++) n[i + j] = normals[i] * m[j] + normals[i + 1] * m[j + 3] + normals[i + 2] * m[j + 6];
+      }
+      if (!this.frame || this.frame.width !== width || this.frame.height !== height) {
+        this.frame = this.ctx.createImageData(width, height);
+        this.zBuffer = new Float32Array(width * height);
+      }
+      const rgba = this.frame.data, depth = this.zBuffer, tex = lacquerTexture();
+      rgba.fill(0);
+      depth.fill(-Infinity);
+      for (let i = 0; i < indices.length; i += 3) {
+        const a = 3 * indices[i], b = 3 * indices[i + 1], c = 3 * indices[i + 2];
+        const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
+        const det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+        if (Math.abs(det) < 1e-8) continue;
+        const l = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)), r = Math.min(width - 1, Math.floor(Math.max(ax, bx, cx) - 0.5));
+        const t = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)), bot = Math.min(height - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
+        for (let y = t; y <= bot; y++) {
+          for (let x = l; x <= r; x++) {
+            const u = ((by - cy) * (x + 0.5 - cx) + (cx - bx) * (y + 0.5 - cy)) / det;
+            const v = ((cy - ay) * (x + 0.5 - cx) + (ax - cx) * (y + 0.5 - cy)) / det;
+            const w = 1 - u - v;
+            if (u < -1e-6 || v < -1e-6 || w < -1e-6) continue;
+            const z = u * p[a + 2] + v * p[b + 2] + w * p[c + 2], pixel = y * width + x;
+            if (z <= depth[pixel]) continue;
+            depth[pixel] = z;
+            const nx = u * n[a] + v * n[b] + w * n[c], ny = u * n[a + 1] + v * n[b + 1] + w * n[c + 1];
+            const nz = u * n[a + 2] + v * n[b + 2] + w * n[c + 2];
+            const sum = Math.abs(nx) + Math.abs(ny) + Math.abs(nz) || 1;
+            let tx = nx / sum, ty = ny / sum;
+            if (nz < 0) {
+              const oldX = tx;
+              tx = (1 - Math.abs(ty)) * (tx >= 0 ? 1 : -1);
+              ty = (1 - Math.abs(oldX)) * (ty >= 0 ? 1 : -1);
+            }
+            const ix = Math.min(255, Math.max(0, Math.floor((tx + 1) * 128)));
+            const iy = Math.min(255, Math.max(0, Math.floor((ty + 1) * 128)));
+            const sample = (iy * textureSize + ix) * 4;
+            rgba[pixel * 4] = tex[sample];
+            rgba[pixel * 4 + 1] = tex[sample + 1];
+            rgba[pixel * 4 + 2] = tex[sample + 2];
+            rgba[pixel * 4 + 3] = 255;
+          }
+        }
+      }
+      this.ctx.putImageData(this.frame, 0, 0);
+    }
+  }
+
+  function formGLB(mesh) {
+    const {positions, normals, indices} = geometryArrays(mesh), {min, max} = bounds(positions);
+    const align4 = n => Math.ceil(n / 4) * 4;
+    const arrays = [positions, normals, indices];
+    let offset = 0;
+    const views = arrays.map((array, i) => {
+      const view = {buffer: 0, byteOffset: offset, byteLength: array.byteLength, target: i === 2 ? 34963 : 34962};
+      offset = align4(offset + array.byteLength);
+      return view;
+    });
+    const model = {
+      asset: {version: '2.0', generator: 'CO_IN Form Workspace'}, scene: 0, scenes: [{nodes: [0]}],
+      nodes: [{name: 'Drawn form', mesh: 0}],
+      meshes: [{primitives: [{attributes: {POSITION: 0, NORMAL: 1}, indices: 2, material: 0}]}],
+      materials: [{
+        name: 'Red lacquer',
+        pbrMetallicRoughness: {baseColorFactor: [0.58, 0.012, 0.027, 1], metallicFactor: 0.23, roughnessFactor: 0.26},
+        extensions: {KHR_materials_clearcoat: {clearcoatFactor: 0.58, clearcoatRoughnessFactor: 0.17}}
+      }],
+      extensionsUsed: ['KHR_materials_clearcoat'],
+      accessors: [
+        {bufferView: 0, componentType: 5126, count: positions.length / 3, type: 'VEC3', min, max},
+        {bufferView: 1, componentType: 5126, count: normals.length / 3, type: 'VEC3'},
+        {bufferView: 2, componentType: indices.BYTES_PER_ELEMENT === 2 ? 5123 : 5125, count: indices.length, type: 'SCALAR'}
+      ],
+      bufferViews: views, buffers: [{byteLength: offset}]
+    };
+    const json = new TextEncoder().encode(JSON.stringify(model)), size = align4(json.length);
+    const result = new ArrayBuffer(12 + 8 + size + 8 + offset);
+    const bytes = new Uint8Array(result), header = new DataView(result);
+    const put = (position, number) => header.setUint32(position, number, true);
+    put(0, 0x46546c67); put(4, 2); put(8, result.byteLength);
+    put(12, size); put(16, 0x4e4f534a);
+    bytes.fill(0x20, 20, 20 + size);
+    bytes.set(json, 20);
+    put(20 + size, offset); put(24 + size, 0x004e4942);
+    arrays.forEach((array, i) => {
+      bytes.set(new Uint8Array(array.buffer, array.byteOffset, array.byteLength), 28 + size + views[i].byteOffset);
+    });
+    return new Blob([result], {type: 'model/gltf-binary'});
+  }
+
+  globalThis.FormView = FormView;
+  globalThis.formGLB = formGLB;
+})();
+</script><script>(() => {
+  "use strict";
+
+  // XY coordinates from REFERENCE_POINTS in the CO_IN Ruby workspace, in metres.
+  const reference = [
+    22.40456,10.84805, 22.50401,10.85709, 23.06458,10.84219, 23.22733,10.83901, 23.55282,10.82741, 23.86023,10.76669,
+    24.07722,10.75178, 24.23997,10.74860, 24.40272,10.73339, 24.58355,10.69138, 24.71731,10.63106, 24.92999,10.46831,
+    25.39727,10.26417, 25.68660,10.08186, 26.09416,9.78116, 26.20177,9.70883, 26.31950,9.61333, 26.53650,9.47052,
+    26.93685,9.18443, 26.99605,9.07593, 27.00000,9.03977, 26.97049,9.02065, 26.89815,9.06392, 26.82582,9.12194,
+    26.44157,9.25676, 26.37375,9.28281, 26.04826,9.30197, 25.65044,9.28706, 25.32494,9.26549, 25.25261,9.25111,
+    25.05370,9.17851, 24.90904,9.14598, 24.61971,9.05771, 24.43888,8.96224, 24.13147,8.76132, 23.98681,8.66895,
+    23.92622,8.62386, 23.79556,8.47920, 23.55282,8.25315, 23.42880,8.04521, 23.26349,7.81413, 22.99225,7.57191,
+    22.44976,7.23708, 22.17852,7.11500, 22.08811,7.08456, 21.83754,7.01448, 21.76262,6.97038, 21.69028,6.95148,
+    21.56370,6.93311, 21.31054,6.87867, 20.96697,6.77145, 20.38832,6.75228, 20.13516,6.73738, 19.97241,6.73420,
+    19.70117,6.74911, 19.35759,6.80454, 18.59811,6.99909, 18.43536,7.07338, 18.34495,7.13247, 18.25454,7.20040,
+    18.05562,7.33118, 17.77359,7.62930, 17.78438,7.66550, 17.82055,7.68057, 18.41728,7.65965, 18.90552,7.77917,
+    19.33951,7.98010, 19.48417,8.10850, 19.59775,8.24412, 19.70117,8.39667, 19.83332,8.56961, 19.83321,8.67811,
+    19.80555,8.73236, 19.73326,8.78661, 19.62884,8.80695, 19.52034,8.81374, 19.39376,8.82863, 18.90552,8.89761,
+    18.30878,9.03043, 18.20029,9.04337, 17.89288,9.13814, 17.76630,9.15934, 17.62163,9.17856, 17.38656,9.21072,
+    17.27806,9.23633, 17.16956,9.26549, 16.69630,9.25676, 16.53666,9.21131, 16.41008,9.19060, 16.10267,9.10972,
+    15.99418,9.05548, 15.88568,9.01472, 15.52402,8.91553, 15.23469,8.81148, 15.12620,8.76332, 15.00804,8.71427,
+    14.85495,8.68746, 14.52637,8.69619, 14.42096,8.75276, 14.34863,8.77637, 14.06902,8.80469, 13.76998,8.86881,
+    12.93817,8.95839, 12.39568,8.94349, 12.12444,8.89737, 11.79895,8.79499, 11.36936,8.58769, 10.95878,8.31645,
+    10.79627,8.13562, 10.81818,8.09946, 10.85864,8.09097, 11.03947,8.07594, 11.18413,8.03408, 11.36563,7.97288,
+    11.68072,7.79205, 11.76020,7.68355, 11.89171,7.48464, 12.01843,7.10490, 11.99681,7.01448, 11.96169,6.99898,
+    11.88096,7.03257, 11.56387,7.18626, 11.36496,7.20435, 10.78631,7.18944, 10.62356,7.18544, 10.37040,7.17841,
+    9.90024,6.98984, 9.65225,6.85174, 9.53859,6.78280, 9.41201,6.68541, 9.30351,6.57145, 9.00747,6.25500,
+    8.84618,6.07417, 8.77911,5.99829, 8.63444,5.83459, 8.54270,5.78485, 8.28946,5.67635, 8.09196,5.53735,
+    7.94729,5.47246, 7.71221,5.41754, 7.15833,5.18811, 7.00698,5.15895, 6.88040,5.14291, 6.30175,5.15812,
+    6.13900,5.19719, 5.77735,5.29889, 5.63268,5.32367, 5.50610,5.33618, 5.09020,5.45031, 4.98170,5.46948,
+    4.88255,5.49552, 4.76470,5.55402, 4.67429,5.57772, 4.40305,5.62550, 3.59854,5.89334, 3.34328,6.03801,
+    3.25909,6.11034, 3.06491,6.25886, 3.00000,6.36350, 3.02875,6.38699, 3.15533,6.39062, 3.51699,6.37572,
+    3.67973,6.37254, 3.84248,6.38745, 4.00522,6.39062, 4.13180,6.40510, 4.27647,6.44692, 4.47538,6.48104,
+    4.60196,6.49595, 4.80087,6.53325, 4.92745,6.57607, 5.19869,6.69595, 5.34336,6.74474, 5.74118,6.87520,
+    6.08754,7.05065, 6.22942,7.14341, 6.53683,7.27226, 6.66341,7.35084, 6.76639,7.41231, 6.91657,7.49285,
+    7.06493,7.59314, 7.45905,7.90964, 7.87496,8.30422, 8.03094,8.42495, 8.19147,8.58769, 8.29087,8.64762,
+    8.34512,8.70004, 8.46265,8.82277, 8.61636,8.95454, 8.72841,9.03977, 8.85144,9.15311, 8.95275,9.23868,
+    9.01418,9.26785, 9.12268,9.31634, 9.33967,9.42854, 9.48434,9.46495, 9.91833,9.60626, 10.20765,9.65714,
+    10.53314,9.72105, 11.12988,9.82637, 11.22029,9.84445, 11.32879,9.86248, 15.49690,9.88966, 15.59635,9.89869,
+    19.26718,9.91391, 19.52034,9.96900, 20.37595,10.17899, 20.47873,10.20587, 20.56914,10.22425, 20.86248,10.37790,
+    21.02122,10.46271, 21.14780,10.49752, 21.34671,10.56435, 21.45990,10.63106, 21.58179,10.69411, 21.69028,10.71351,
+    21.81686,10.74207, 22.19660,10.82324, 22.28702,10.83584
+  ];
+
+  function referenceOutline() {
+    const points = [];
+    for (let i = 0; i < reference.length; i += 2) {
+      points.push({x: reference[i], y: 16 - reference[i + 1]});
+    }
+    return points;
+  }
+
+  // Fit the drawing to the same centred composition as the supplied reference.
+  // Freehand points are screen coordinates, so Y increases downwards.
+  function commands(points, depthRatio, name) {
+    if (!Array.isArray(points) || points.length < 3 || !Number.isFinite(depthRatio) || depthRatio <= 0) {
+      throw new Error("Draw a closed outline and set a positive depth.");
+    }
+    if (name === undefined) name = "CO_IN_" + new Date().toISOString().replace(/\D/g, "");
+    if (!/^[a-z0-9_-]{1,64}$/i.test(name) || /^(NUL|AUX|PRN|CON|COM\d|LPT\d)$/i.test(name)) {
+      throw new Error("Use a valid CO_IN form name.");
+    }
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const {x,y} of points) {
+      if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error("Invalid drawing coordinates.");
+      left = Math.min(left, x);
+      top = Math.min(top, y);
+      right = Math.max(right, x);
+      bottom = Math.max(bottom, y);
+    }
+    const width = right - left, height = bottom - top;
+    if (width <= 0 || height <= 0) throw new Error("Draw an outline with an interior.");
+    const scale = Math.min(24 / width, 12.8 / height);
+    const cx = (right + left) / 2, cy = (top + bottom) / 2;
+    const depth = Math.max(width, height) * scale * depthRatio;
+    const rows = ["CLEAR"];
+    const format = value => Number(value.toFixed(8)).toString();
+    const pointCount = points.length - Number(points[0].x === points.at(-1).x && points[0].y === points.at(-1).y);
+    for (let i = 0; i < pointCount; i++) {
+      const p = points[i];
+      rows.push(`POINT P${i + 1} ${format(15 + (p.x - cx) * scale)} ${format(8 - (p.y - cy) * scale)}`);
+    }
+    rows.push(`LINE PATH FORM FILL TO 3D ${name} ${format(depth)} ROUND`);
+    return rows.join("\r\n") + "\r\n";
+  }
+
+  globalThis.COIn = Object.freeze({ referenceOutline, commands });
+})();
+</script><script>(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const stage = el('viewport');
+  const canvas = el('draw');
+  const context = canvas.getContext('2d');
+  const view = new FormView(el('solid'));
+  const range = el('depth');
+  const history = [];
+  const camera = {yaw:0, pitch:0, zoom:1, x:0, y:0};
+  let outline = [], mesh = null, mode = 'draw', gesture = null, depth = Number(range.value);
+  let frame = 0, depthStart = null;
+  const modelView = () => mode === 'orbit' || mode === 'pan';
+  const xy = event => {
+    const rect = stage.getBoundingClientRect();
+    return {x: Math.max(0, Math.min(rect.width, event.clientX - rect.left)), y: Math.max(0, Math.min(rect.height, event.clientY - rect.top))};
+  };
+  function message(text, error = false) {
+    el('feedback').textContent = text;
+    el('feedback').classList.toggle('error', error);
+  }
+  function snapshot() { return {outline, depth, mode}; }
+  function remember(state) {
+    history.push(state);
+    if (history.length > 25) history.shift();
+    el('undo').disabled = false;
+  }
+  let saveChange = null;
+  let revision = 0, savedRevision = 0, saving = false;
+
+  function getProject() {
+    return {version: 1, outline: outline.map(({x, y}) => ({x, y})), thickness: depth};
+  }
+  function hasUnsaved() {
+    return Boolean(saveChange && revision !== savedRevision);
+  }
+  function showSaveIssue(text, retry = true) {
+    el('save-issue').hidden = !text;
+    el('save-error').textContent = text;
+    el('retry-save').hidden = !retry;
+  }
+  function saveFailed(error) {
+    saving = false;
+    const detail = error?.message || 'The workspace could not save this form.';
+    showSaveIssue('Unsaved form. ' + detail);
+    return false;
+  }
+  function flush() {
+    if (!hasUnsaved()) return true;
+    if (saving) return false;
+    const attempt = revision;
+    const success = result => {
+      if (result === false) return saveFailed();
+      saving = false;
+      savedRevision = attempt;
+      showSaveIssue('');
+      return hasUnsaved() ? flush() : true;
+    };
+    saving = true;
+    try {
+      const result = saveChange(getProject());
+      if (result && typeof result.then === 'function') {
+        showSaveIssue('Saving the form…', false);
+        Promise.resolve(result).then(success, saveFailed);
+        return false;
+      }
+      return success(result);
+    } catch (error) {
+      return saveFailed(error);
+    }
+  }
+  function changed() {
+    if (saveChange) {
+      revision++;
+      flush();
+    }
+  }
+  function mount({project, onChange, theme}) {
+    if (hasUnsaved()) throw new Error('Save the current form before opening another one.');
+    document.body.classList.add('embedded');
+    document.body.classList.toggle('redline', theme === 'redline');
+    const actions = document.querySelector('.actions');
+    if (!actions.closest('.board-head')) document.querySelector('.board-head').append(actions);
+    // Prepare the complete model before replacing any local state or binding
+    // the new save target. A failed restore must never initialize that target.
+    let points = [], thickness = 12, restored = null;
+    try {
+      if (typeof onChange !== 'function') throw new Error('The workspace save callback is missing.');
+      if (project !== null) {
+        if (!project || project.version !== 1 || !Array.isArray(project.outline) ||
+            !Number.isInteger(project.thickness) || project.thickness < 2 || project.thickness > 40) {
+          throw new Error('The form project format or thickness is invalid.');
+        }
+        points = project.outline.map(p => {
+          if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) throw new Error('The outline contains an invalid point.');
+          return {x: p.x, y: p.y};
+        });
+        thickness = project.thickness;
+        if (points.length) restored = FormGeometry.build(points, thickness / 100);
+      }
+    } catch (error) {
+      cancelGesture();
+      saveChange = null;
+      document.querySelector('.workspace').inert = true;
+      showSaveIssue('Could not open the saved form. ' + error.message, false);
+      throw error;
+    }
+    cancelGesture();
+    outline = points; depth = thickness; mesh = restored; mode = mesh ? 'orbit' : 'draw';
+    history.length = 0; depthStart = null;
+    saveChange = onChange; revision = savedRevision = 0;
+    document.querySelector('.workspace').inert = false;
+    view.setMesh(mesh); resetView(); size(); sync();
+    showSaveIssue('');
+    message(mesh ? 'Drag to orbit, or choose Outline to edit the saved form.' : 'Drag an outline and release to fill it.');
+  }
+  el('retry-save').onclick = flush;
+  window.METAFormStudio = Object.freeze({mount, getProject, hasUnsaved, flush});
+  function fit(points) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of points) { x0 = Math.min(x0,p.x); y0 = Math.min(y0,p.y); x1 = Math.max(x1,p.x); y1 = Math.max(y1,p.y); }
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const scale = Math.min(w * .84 / Math.max(1e-8,x1-x0), h * .8 / Math.max(1e-8,y1-y0));
+    return {scale, x:w/2 - (x1+x0)*scale/2, y:h/2 - (y1+y0)*scale/2};
+  }
+  function paint() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    context.clearRect(0, 0, w, h);
+    const dark = document.body.classList.contains('redline');
+    const ink = dark ? '#ff97a3' : '#852636';
+    const drawing = gesture?.kind === 'draw';
+    const editing = gesture?.kind === 'edit';
+    const points = drawing || editing ? gesture.points : outline;
+    el('empty').hidden = modelView() || points.length > 0;
+    if (!points.length || modelView()) return;
+    const transform = drawing ? {scale:1,x:0,y:0} : editing ? gesture.transform : fit(points);
+    const projected = points.map(p => ({x:p.x*transform.scale+transform.x, y:p.y*transform.scale+transform.y}));
+    const first = projected[0], last = projected[projected.length-1];
+    context.lineJoin = 'round'; context.lineCap = 'round';
+    context.beginPath(); context.moveTo(first.x, first.y);
+    for (let i=1; i<projected.length; i++) context.lineTo(projected[i].x,projected[i].y);
+    if (!drawing) context.closePath();
+    context.fillStyle = dark ? 'rgba(255,89,112,.16)' : drawing ? 'rgba(154,38,52,.06)' : 'rgba(154,38,52,.11)';
+    context.fill(); context.setLineDash(drawing ? [5,4] : []); context.strokeStyle=ink; context.lineWidth=1.8; context.stroke();
+    if (drawing && projected.length > 2) {
+      context.beginPath(); context.moveTo(last.x,last.y); context.lineTo(first.x,first.y);
+      context.setLineDash([2,5]);context.lineWidth=1;context.strokeStyle='#997d78';context.stroke();
+    }
+    context.setLineDash([]);
+    if (mode === 'edit') {
+      for (const [i,p] of projected.entries()) {
+        context.beginPath();context.arc(p.x,p.y,i === gesture?.index ? 5 : projected.length > 85 ? 2.2 : 3.5,0,Math.PI*2);
+        context.fillStyle='#fff9ef';context.strokeStyle='#9e3844';context.lineWidth=1;context.fill();context.stroke();
+      }
+    } else if (drawing) {
+      context.beginPath();context.arc(last.x,last.y,5,0,Math.PI*2);context.fillStyle='#fffaf2';context.fill();context.strokeStyle=ink;context.stroke();
+    }
+  }
+  function queuePaint() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; paint(); });
+  }
+  function size() {
+    const dpr = Math.min(2,window.devicePixelRatio || 1);
+    canvas.width = Math.max(1,Math.round(stage.clientWidth*dpr));
+    canvas.height = Math.max(1,Math.round(stage.clientHeight*dpr));
+    context.setTransform(dpr,0,0,dpr,0,0);
+    view.resize(); paint();
+  }
+  function sync() {
+    const solid = modelView();
+    stage.dataset.mode = mode; el('solid').style.visibility = solid ? 'visible' : 'hidden';
+    el('outline-tab').setAttribute('aria-pressed', String(!solid));
+    el('solid-tab').setAttribute('aria-pressed', String(solid));
+    for (const [tool, id] of [['draw','draw-tool'],['edit','edit-tool'],['orbit','orbit-tool'],['pan','pan-tool']]) {
+      const button = el(id);
+      button.hidden = (tool === 'draw' || tool === 'edit') ? solid : !solid;
+      button.setAttribute('aria-pressed', String(mode === tool));
+    }
+    for (const id of ['new','export','solid-tab','edit-tool','commands']) el(id).disabled = !mesh;
+    el('zoom-tools').hidden = !solid;
+    el('plane').textContent = solid ? '3D viewport' : 'XY plane';
+    el('points').textContent = outline.length.toLocaleString();
+    el('tris').textContent = mesh ? (mesh.indices.length/3).toLocaleString() : '0';
+    range.value = depth; el('depth-val').textContent = depth + '%';
+    el('undo').disabled = !history.length;
+    paint();
+  }
+  function resetView() {
+    Object.assign(camera,{yaw:0,pitch:0,zoom:1,x:0,y:0});
+    view.setRotation(0,0); view.setPan(0,0); view.setZoom(1);el('reset').textContent='100%';
+  }
+  function cancelGesture() {
+    if (!gesture) return;
+    const id = gesture.id;
+    gesture = null; stage.classList.remove('dragging');
+    if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+    paint();
+  }
+  function choose(next, help) {
+    cancelGesture(); mode=next;sync();if (help) message(help);
+  }
+  function apply(points, next, note, reset=true) {
+    try {
+      const built = FormGeometry.build(points,depth/100);
+      remember(snapshot()); outline=points; mesh=built;
+      view.setMesh(mesh); if (reset) resetView();
+      choose(next,note); changed(); return true;
+    } catch (error) { paint(); message(error.message,true); return false; }
+  }
+  function undo() {
+    cancelGesture();
+    const old=history.pop();if (!old) return;
+    outline=old.outline; depth=old.depth; mode=old.mode;
+    mesh=outline.length ? FormGeometry.build(outline,depth/100) : null;
+    view.setMesh(mesh);resetView();sync();message('Restored the previous state.');changed();
+  }
+  function zoom(value) {
+    camera.zoom=Math.max(.25,Math.min(5,value));view.setZoom(camera.zoom);
+    el('reset').textContent=Math.round(camera.zoom*100)+'%';
+  }
+  function distanceToLine(p,a,b) {
+    const dx=b.x-a.x,dy=b.y-a.y, k=dx*dx+dy*dy;
+    const t=k ? Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/k)) : 0;
+    return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);
+  }
+  // Keep bends and corners while discarding densely sampled, almost straight runs.
+  function simplify(points,tolerance) {
+    const keep = new Set([0,points.length-1]), pending=[[0,points.length-1]];
+    while (pending.length) {
+      const [a,b] = pending.pop();let best=tolerance,index=-1;
+      for (let i=a+1;i<b;i++) {
+        const d=distanceToLine(points[i],points[a],points[b]);
+        if (d>best) { best=d;index=i; }
+      }
+      if (index>=0) { keep.add(index);pending.push([a,index],[index,b]); }
+    }
+    return [...keep].sort((a,b)=>a-b).map(i=>points[i]);
+  }
+  function cleanStroke(samples) {
+    const pts=samples.slice();
+    if (pts.length<3) throw new Error('Drag around an area to create a form.');
+    const start=pts[0];
+    while (pts.length>3 && Math.hypot(start.x-pts.at(-1).x,start.y-pts.at(-1).y)<6) pts.pop();
+    if (pts.length<3) throw new Error('Draw a larger outline to enclose an area.');
+    let tolerance=1.2, result=simplify(pts,tolerance);
+    while (result.length>380) { tolerance*=1.4;result=simplify(pts,tolerance); }
+    if (result.length<3) throw new Error('Draw a larger outline to enclose an area.');
+    return result;
+  }
+  function addSample(p, g) {
+    const previous = g.points[g.points.length-1];
+    if (Math.hypot(p.x-previous.x,p.y-previous.y)>=1.6) g.points.push(p);
+  }
+  function updatePointer(e) {
+    if (!gesture || gesture.id!==e.pointerId) return;
+    const p=xy(e),g=gesture;
+    if (g.kind === 'draw') {
+      if (e.getCoalescedEvents) for (const sample of e.getCoalescedEvents()) addSample(xy(sample),g);
+      addSample(p,g);queuePaint();
+    } else if (g.kind === 'edit') {
+      const t=g.transform;g.points[g.index]={x:(p.x-t.x)/t.scale,y:(p.y-t.y)/t.scale};queuePaint();
+    } else if (g.kind==='orbit') {
+      camera.yaw=g.yaw+(p.x-g.start.x)*.012;camera.pitch=g.pitch+(p.y-g.start.y)*.012;
+      view.setRotation(camera.yaw,camera.pitch);
+    } else if (g.kind==='pan') {
+      camera.x=g.x+p.x-g.start.x;camera.y=g.y+p.y-g.start.y;view.setPan(camera.x,camera.y);
+    }
+  }
+  stage.addEventListener('pointerdown',e=>{
+    if (gesture || e.button!==0) return;
+    const p=xy(e); const g={kind:mode,id:e.pointerId,start:p};
+    if (mode==='draw') g.points=[p];
+    else if (mode==='edit') {
+      const t=fit(outline);let best=e.pointerType==='touch'?23:13;let index=-1;
+      for (const [i,v] of outline.entries()) {
+        const d=Math.hypot(v.x*t.scale+t.x-p.x,v.y*t.scale+t.y-p.y);
+        if (d<best) { index=i;best=d; }
+      }
+      if (index<0) {message('Drag a point on the outline to change its shape.');return;}
+      Object.assign(g,{transform:t,index,points:outline.slice()});
+    } else Object.assign(g,{yaw:camera.yaw,pitch:camera.pitch,x:camera.x,y:camera.y});
+    e.preventDefault();gesture=g;stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');paint();
+  });
+  stage.addEventListener('pointermove',updatePointer);
+  stage.addEventListener('pointerup',e=>{
+    if (!gesture || gesture.id!==e.pointerId) return;
+    const g=gesture;
+    if (g.kind==='edit' && Math.hypot(e.clientX-stage.getBoundingClientRect().left-g.start.x,e.clientY-stage.getBoundingClientRect().top-g.start.y)<2) {cancelGesture();return;}
+    updatePointer(e);cancelGesture();
+    if (g.kind==='draw') {
+      try {apply(cleanStroke(g.points),'orbit','Form filled. Drag to orbit, or choose Move to reposition it.');}
+      catch(error) {message(error.message,true);}
+    } else if (g.kind==='edit') apply(g.points,'edit','Outline updated. Choose 3D form to inspect it.',false);
+  });
+  for (const name of ['pointercancel','lostpointercapture']) stage.addEventListener(name,e=>{if(gesture?.id===e.pointerId) cancelGesture();});
+  stage.addEventListener('wheel',e=>{if(!modelView())return;e.preventDefault();zoom(camera.zoom*Math.exp(-Math.max(-100,Math.min(100,e.deltaY))*.002));},{passive:false});
+  el('outline-tab').onclick=()=>choose(mesh?'edit':'draw',mesh?'Drag a point to edit the outline.':'Drag an outline and release to fill it.');
+  el('solid-tab').onclick=()=>choose('orbit','Drag to orbit the form.');
+  el('draw-tool').onclick=()=>choose('draw','Drag a new outline. Release to replace the current form.');
+  el('edit-tool').onclick=()=>choose('edit','Drag a point to edit the outline.');
+  el('orbit-tool').onclick=()=>choose('orbit','Drag to orbit the form.');
+  el('pan-tool').onclick=()=>choose('pan','Drag to move the form in the viewport.');
+  el('new').onclick=()=>{
+    cancelGesture();remember(snapshot());outline=[];mesh=null;view.clear();resetView();choose('draw','Drag an outline and release to fill it.');changed();
+  };
+  el('load-ref').onclick=()=>{cancelGesture();apply(COIn.referenceOutline(),'orbit','Reference loaded. Drag to orbit, or choose Outline to edit its points.');};
+  el('zoom-in').onclick=()=>zoom(camera.zoom*1.2);el('zoom-out').onclick=()=>zoom(camera.zoom/1.2);el('reset').onclick=resetView;
+  el('undo').onclick=undo;
+  document.addEventListener('keydown',e=>{
+    if (document.querySelector('.workspace').inert) return;
+    if(e.key==='Escape') {cancelGesture();return;}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey) {e.preventDefault();undo();}
+  });
+  range.addEventListener('input',()=>{
+    const next = Number(range.value);
+    if (next === depth) return;
+    try {
+      const adjusted = mesh ? FormGeometry.build(outline, next / 100) : null;
+      if (!depthStart) depthStart = snapshot();
+      depth = next; el('depth-val').textContent = depth + '%';
+      if (adjusted) { mesh = adjusted; view.setMesh(mesh); }
+      changed();
+    } catch (error) {
+      range.value = depth;
+      message(error.message, true);
+    }
+  });
+  range.addEventListener('change',()=>{
+    if(depthStart && depthStart.depth!==depth) remember(depthStart);depthStart=null;
+  });
+  function download(blob,name) {
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  function formName() {return 'CO_IN_'+new Date().toISOString().replace(/\D/g,'');}
+  el('export').onclick=()=>{if(mesh){download(formGLB(mesh),formName()+'.glb');message('Exported the current form as a 3D mesh.');}};
+  el('commands').onclick=()=>{if(mesh){const name=formName();download(new Blob([COIn.commands(outline,depth/100,name)],{type:'text/plain'}),name+'.txt');message('Exported a script for a fresh CO_IN session. It begins with CLEAR.');}};
+  if (window.ResizeObserver) new ResizeObserver(size).observe(stage);
+  window.addEventListener('resize',size); size();sync();
+})();
+</script></body></html>
